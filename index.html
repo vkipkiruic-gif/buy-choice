@@ -11,6 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script>
+        // Configure custom brand colors and Inter font family
         tailwind.config = {
             theme: {
                 extend: {
@@ -35,7 +36,7 @@
         }
     </script>
     <style>
-        /* Custom scrollbar & metallic teal/petrol theme matching BuyChoice BC logo */
+        /* Custom scrollbar styled for the dark teal BuyChoice palette */
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -57,16 +58,17 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
-        /* Tight, clean, high-contrast logo frame so logo pops out clearly */
+        /* High-contrast light frame with subtle teal glow so logo stands out clearly */
         .bc-logo-frame {
             background: linear-gradient(135deg, #F8FAFC 0%, #E6F7F5 100%);
-            box-shadow: 0 0 0 1px rgba(46, 196, 182, 0.5), 0 4px 14px rgba(20, 145, 155, 0.28);
+            box-shadow: 0 0 0 1px rgba(46, 196, 182, 0.55), 0 4px 14px rgba(20, 145, 155, 0.3);
         }
         .bc-logo-frame img {
             width: 100%;
             height: 100%;
             object-fit: contain;
         }
+        /* Light brightness and contrast adjustment without altering original image content */
         .raw-photo {
             filter: brightness(1.03) contrast(1.04);
         }
@@ -77,7 +79,7 @@
     <!-- Sticky Header -->
     <header class="sticky top-0 z-30 bg-[#0B1315]/95 backdrop-blur-md text-white shadow-lg border-b border-teal-500/25">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-            <!-- Buy Choice Metallic Teal BC Logo -->
+            <!-- BuyChoice Logo & Brand Title -->
             <a href="#" class="flex items-center gap-2 group shrink-0">
                 <div class="bc-logo-frame w-14 h-14 sm:w-16 sm:h-16 rounded-lg overflow-hidden group-hover:scale-105 transition-transform flex items-center justify-center p-1">
                     <img
@@ -110,7 +112,7 @@
                 </div>
             </div>
 
-            <!-- Order List Drawer Button -->
+            <!-- Order List Drawer Trigger -->
             <div class="flex items-center gap-2 sm:gap-3">
                 <button
                     type="button"
@@ -130,9 +132,8 @@
     <!-- Main Catalog Section -->
     <main id="catalog" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
 
-        <!-- Filter Tabs & Results Summary -->
+        <!-- Category Filter Tabs & Item Count -->
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
-            <!-- Category Pills -->
             <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 lg:pb-0">
                 <button type="button" onclick="setCategory('all')" data-cat="all" class="cat-btn active px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition cursor-pointer bg-teal-400 text-slate-950 shadow-sm">
                     All Products (<span id="all-count">31</span>)
@@ -154,7 +155,6 @@
                 </button>
             </div>
 
-            <!-- Item Counter & Reset -->
             <div class="flex items-center justify-between sm:justify-end gap-3 text-sm text-slate-400">
                 <span id="results-count" class="font-medium">Showing 31 items</span>
                 <button id="clear-filters-btn" type="button" onclick="resetFilters()" class="hidden text-teal-400 hover:text-teal-300 font-semibold underline cursor-pointer">
@@ -165,10 +165,10 @@
 
         <!-- Product Grid -->
         <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            <!-- Product cards injected dynamically via JS -->
+            <!-- Product cards rendered dynamically -->
         </div>
 
-        <!-- Empty State -->
+        <!-- Empty Search / Filter State -->
         <div id="empty-state" class="hidden text-center py-16 px-4 bg-[#111D21] rounded-2xl border border-teal-500/20 shadow-sm">
             <div class="w-16 h-16 bg-[#18282E] text-teal-400 rounded-full flex items-center justify-center mx-auto mb-4">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -188,11 +188,11 @@
         </div>
     </main>
 
-    <!-- Clean Footer -->
+    <!-- Footer -->
     <footer class="bg-[#070C0E] text-slate-300 border-t border-teal-500/25 mt-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Brand Info -->
+                <!-- Brand Overview -->
                 <div>
                     <div class="flex items-center gap-2 mb-3">
                         <div class="bc-logo-frame w-11 h-11 rounded-lg overflow-hidden border border-teal-400/40 flex items-center justify-center p-0.5">
@@ -211,7 +211,7 @@
                     </p>
                 </div>
 
-                <!-- Product Categories -->
+                <!-- Quick Category Navigation -->
                 <div>
                     <h4 class="text-teal-400 font-bold text-sm uppercase tracking-wider mb-3">Product Categories</h4>
                     <ul class="space-y-2 text-sm text-slate-400">
@@ -223,7 +223,7 @@
                     </ul>
                 </div>
 
-                <!-- Direct Orders & Inquiries -->
+                <!-- Direct WhatsApp Contact -->
                 <div>
                     <h4 class="text-teal-400 font-bold text-sm uppercase tracking-wider mb-3">Direct Orders &amp; Inquiries</h4>
                     <p class="text-sm text-slate-400 mb-4">Need bulk pricing or help confirming compatibility for your vehicle model? Chat directly with our sales desk.</p>
@@ -254,7 +254,6 @@
     <!-- Slide-over Multi-Item Order List Drawer -->
     <div id="cart-drawer-backdrop" onclick="toggleCartDrawer(false)" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-40 transition-opacity"></div>
     <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-[#111D21] text-white shadow-2xl border-l border-teal-500/25 z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
-        <!-- Drawer Header -->
         <div class="p-5 bg-[#0B1315] text-white flex items-center justify-between border-b border-slate-800">
             <div class="flex items-center gap-2.5">
                 <svg class="w-5 h-5 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -269,10 +268,8 @@
             </button>
         </div>
 
-        <!-- Drawer Body -->
         <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
 
-        <!-- Drawer Footer -->
         <div class="p-5 border-t border-slate-800 bg-[#0B1315] space-y-3">
             <div class="flex items-center justify-between text-sm">
                 <span class="text-slate-400 font-medium">Total Items Selected:</span>
@@ -320,15 +317,12 @@
     </div>
 
     <script>
-        // =========================================================================
-        // 1. DEFAULT WHATSAPP & NO-REWRITE CATALOG CONFIGURATION
-        // =========================================================================
+        // =====================================================================
+        // 1. CONFIGURATION & CONSTANTS
+        // =====================================================================
         const DEFAULT_WHATSAPP_NUMBER = "254728586868";
         const STORAGE_CATALOG_KEY = "buyChoiceCatalogV1";
-        const STORAGE_FEED_URL_KEY = "buyChoiceCatalogFeedUrlV1";
         const STORAGE_CART_KEY = "buyChoiceCart";
-
-        const AUTO_SYNC_FEED_URL = "";
 
         const CATEGORY_LABELS = {
             "4L": "Engine Oils (4 Litres)",
@@ -339,41 +333,41 @@
         };
 
         const CATEGORY_BANNERS = {
-            "4L": "./WhatsApp Image 2026-11-30 at 13.08.14 (2)_2.jpeg",
-            "1L": "./WhatsApp Image 2026-11-30 at 13.08.14 (1)_2.jpeg",
+            "4L": "./WhatsApp Image 2026-11-30 at 13.08.14 (2)_3.jpeg",
+            "1L": "./WhatsApp Image 2026-11-30 at 13.08.14 (1)_3.jpeg",
             "NSK": "./nsk-bearings.jpg",
-            "PLUGS": "./iridium spug plug_2.jpeg",
+            "PLUGS": "./iridium spug plug_3.jpeg",
             "ACCESSORIES": "./Carbets3.jpeg"
         };
 
-        // =========================================================================
-        // 2. CENTRAL INVENTORY DATA ARRAY (PRICES IN KSH)
-        // =========================================================================
+        // =====================================================================
+        // 2. CENTRAL INVENTORY DATA (PRICES IN KSH)
+        // =====================================================================
         const DEFAULT_PRODUCTS = [
             // --- ENGINE OILS - 4 LITRES (17 ITEMS @ KSh 2,000) ---
-            { id: "4l-1", name: "TIV RED (4L)", subtitle: "Toyota Type T-IV Transmission Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (2)_2.jpeg", altImages: [], colorCode: "red" },
-            { id: "4l-2", name: "GREEN (4L)", subtitle: "Engine / Transmission Oil", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (3)_2.jpeg", altImages: [], colorCode: "green" },
-            { id: "4l-3", name: "TC (4L)", subtitle: "Toyota CVT Transmission Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14_2.jpeg", altImages: [], colorCode: "blue" },
-            { id: "4l-4", name: "NS2 (4L)", subtitle: "Nissan CVT Fluid NS-2", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (3)_2.jpeg", altImages: [], colorCode: "blue" },
-            { id: "4l-5", name: "WS (4L)", subtitle: "Toyota World Standard ATF", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (2)_2.jpeg", altImages: [], colorCode: "gold" },
-            { id: "4l-6", name: "HMMF (4L)", subtitle: "Honda Multi Matic Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (1)_2.jpeg", altImages: [], colorCode: "gold" },
-            { id: "4l-7", name: "GREEN 2 (4L)", subtitle: "Special Green Formulation", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (2)_2.jpeg", altImages: [], colorCode: "green" },
-            { id: "4l-8", name: "SUBARU ATF (4L)", subtitle: "Subaru Automatic Transmission Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (2)_2.jpeg", altImages: [], colorCode: "red" },
-            { id: "4l-9", name: "SUBARU CVT (4L)", subtitle: "Subaru Lineartronic CVT Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (2)_2.jpeg", altImages: [], colorCode: "blue" },
-            { id: "4l-10", name: "HCF-2 (4L)", subtitle: "Honda CVT HCF-2 Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (1)_2.jpeg", altImages: [], colorCode: "gold" },
-            { id: "4l-11", name: "J1 (4L)", subtitle: "Nissan Matic Fluid J", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (3)_2.jpeg", altImages: [], colorCode: "red" },
-            { id: "4l-12", name: "DW 1 (4L)", subtitle: "Honda ATF DW-1", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (1)_2.jpeg", altImages: [], colorCode: "red" },
-            { id: "4l-13", name: "FE (4L)", subtitle: "Fuel Economy Engine Oil", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (3)_2.jpeg", altImages: [], colorCode: "green" },
-            { id: "4l-14", name: "SP3 (4L)", subtitle: "Mitsubishi / Hyundai SP-III ATF", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (1)_2.jpeg", altImages: [], colorCode: "red" },
-            { id: "4l-15", name: "MATIC J (4L)", subtitle: "Nissan Matic J Transmission Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (3)_2.jpeg", altImages: [], colorCode: "red" },
-            { id: "4l-16", name: "LEXUS (4L)", subtitle: "Lexus Genuine Transmission / Engine Oil", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (2)_2.jpeg", altImages: [], colorCode: "gold" },
-            { id: "4l-17", name: "MAZDA MV (4L)", subtitle: "Mazda ATF M-V Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (2)_2.jpeg", altImages: [], colorCode: "red" },
+            { id: "4l-1", name: "TIV RED (4L)", subtitle: "Toyota Type T-IV Transmission Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (2)_3.jpeg", altImages: [], colorCode: "red" },
+            { id: "4l-2", name: "GREEN (4L)", subtitle: "Engine / Transmission Oil", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (3)_3.jpeg", altImages: [], colorCode: "green" },
+            { id: "4l-3", name: "TC (4L)", subtitle: "Toyota CVT Transmission Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14_3.jpeg", altImages: [], colorCode: "blue" },
+            { id: "4l-4", name: "NS2 (4L)", subtitle: "Nissan CVT Fluid NS-2", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (3)_3.jpeg", altImages: [], colorCode: "blue" },
+            { id: "4l-5", name: "WS (4L)", subtitle: "Toyota World Standard ATF", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (2)_3.jpeg", altImages: [], colorCode: "gold" },
+            { id: "4l-6", name: "HMMF (4L)", subtitle: "Honda Multi Matic Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (1)_3.jpeg", altImages: [], colorCode: "gold" },
+            { id: "4l-7", name: "GREEN 2 (4L)", subtitle: "Special Green Formulation", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (2)_3.jpeg", altImages: [], colorCode: "green" },
+            { id: "4l-8", name: "SUBARU ATF (4L)", subtitle: "Subaru Automatic Transmission Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (2)_3.jpeg", altImages: [], colorCode: "red" },
+            { id: "4l-9", name: "SUBARU CVT (4L)", subtitle: "Subaru Lineartronic CVT Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (2)_3.jpeg", altImages: [], colorCode: "blue" },
+            { id: "4l-10", name: "HCF-2 (4L)", subtitle: "Honda CVT HCF-2 Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (1)_3.jpeg", altImages: [], colorCode: "gold" },
+            { id: "4l-11", name: "J1 (4L)", subtitle: "Nissan Matic Fluid J", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (3)_3.jpeg", altImages: [], colorCode: "red" },
+            { id: "4l-12", name: "DW 1 (4L)", subtitle: "Honda ATF DW-1", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (1)_3.jpeg", altImages: [], colorCode: "red" },
+            { id: "4l-13", name: "FE (4L)", subtitle: "Fuel Economy Engine Oil", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (3)_3.jpeg", altImages: [], colorCode: "green" },
+            { id: "4l-14", name: "SP3 (4L)", subtitle: "Mitsubishi / Hyundai SP-III ATF", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (1)_3.jpeg", altImages: [], colorCode: "red" },
+            { id: "4l-15", name: "MATIC J (4L)", subtitle: "Nissan Matic J Transmission Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (3)_3.jpeg", altImages: [], colorCode: "red" },
+            { id: "4l-16", name: "LEXUS (4L)", subtitle: "Lexus Genuine Transmission / Engine Oil", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (2)_3.jpeg", altImages: [], colorCode: "gold" },
+            { id: "4l-17", name: "MAZDA MV (4L)", subtitle: "Mazda ATF M-V Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (2)_3.jpeg", altImages: [], colorCode: "red" },
 
             // --- ENGINE OILS - 1 LITRE (4 ITEMS @ KSh 2,000) ---
-            { id: "1l-1", name: "TIV (1L)", subtitle: "Toyota Type T-IV 1 Litre", category: "1L", price: 2000, unitType: "Can / Pc", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (1)_2.jpeg", altImages: [], colorCode: "red" },
-            { id: "1l-2", name: "TC (1L)", subtitle: "Toyota CVT Fluid 1 Litre", category: "1L", price: 2000, unitType: "Can / Pc", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14_2.jpeg", altImages: [], colorCode: "blue" },
-            { id: "1l-3", name: "LEXUS (1L)", subtitle: "Lexus Genuine Oil 1 Litre", category: "1L", price: 2000, unitType: "Can / Pc", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (1)_2.jpeg", altImages: [], colorCode: "gold" },
-            { id: "1l-4", name: "NS3 (1L)", subtitle: "Nissan CVT Fluid NS-3 1 Litre", category: "1L", price: 2000, unitType: "Can / Pc", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (3)_2.jpeg", altImages: [], colorCode: "blue" },
+            { id: "1l-1", name: "TIV (1L)", subtitle: "Toyota Type T-IV 1 Litre", category: "1L", price: 2000, unitType: "Can / Pc", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (1)_3.jpeg", altImages: [], colorCode: "red" },
+            { id: "1l-2", name: "TC (1L)", subtitle: "Toyota CVT Fluid 1 Litre", category: "1L", price: 2000, unitType: "Can / Pc", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14_3.jpeg", altImages: [], colorCode: "blue" },
+            { id: "1l-3", name: "LEXUS (1L)", subtitle: "Lexus Genuine Oil 1 Litre", category: "1L", price: 2000, unitType: "Can / Pc", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (1)_3.jpeg", altImages: [], colorCode: "gold" },
+            { id: "1l-4", name: "NS3 (1L)", subtitle: "Nissan CVT Fluid NS-3 1 Litre", category: "1L", price: 2000, unitType: "Can / Pc", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (3)_3.jpeg", altImages: [], colorCode: "blue" },
 
             // --- NSK WHEEL BEARINGS (6 ITEMS @ KSh 700) ---
             { id: "nsk-1", name: "38BWD22 (Probox)", subtitle: "NSK Wheel Bearing - Toyota Probox", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", altImages: [], colorCode: "silver" },
@@ -384,40 +378,44 @@
             { id: "nsk-6", name: "38BWD12 (AE 100)", subtitle: "NSK Wheel Bearing - Toyota AE 100", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", altImages: [], colorCode: "silver" },
 
             // --- SPARK PLUGS (IRIDIUM @ KSh 2,000, NORMAL @ KSh 1,300) ---
-            { id: "plug-1", name: "K16R-U11 (01164)", subtitle: "Normal Spark Plug - Part #01164", category: "PLUGS", price: 1300, unitType: "Pkt / Set", imageUrl: "./normal spug plug_2.jpeg", altImages: [], colorCode: "blue" },
-            { id: "plug-2", name: "K16TR11 (01192)", subtitle: "Normal Twin-Tip Spark Plug - Part #01192", category: "PLUGS", price: 1300, unitType: "Pkt / Set", imageUrl: "./normal spug plug_2.jpeg", altImages: [], colorCode: "blue" },
-            { id: "plug-3", name: "SC20HR11 / SK20R11 (Iridium)", subtitle: "Iridium Spark Plug - Genuine Part", category: "PLUGS", price: 2000, unitType: "Pkt / Set", imageUrl: "./iridium spug plug_2.jpeg", altImages: [], colorCode: "gold" },
+            { id: "plug-1", name: "K16R-U11 (01164)", subtitle: "Normal Spark Plug - Part #01164", category: "PLUGS", price: 1300, unitType: "Pkt / Set", imageUrl: "./normal spug plug_3.jpeg", altImages: [], colorCode: "blue" },
+            { id: "plug-2", name: "K16TR11 (01192)", subtitle: "Normal Twin-Tip Spark Plug - Part #01192", category: "PLUGS", price: 1300, unitType: "Pkt / Set", imageUrl: "./normal spug plug_3.jpeg", altImages: [], colorCode: "blue" },
+            { id: "plug-3", name: "SC20HR11 / SK20R11 (Iridium)", subtitle: "Iridium Spark Plug - Genuine Part", category: "PLUGS", price: 2000, unitType: "Pkt / Set", imageUrl: "./iridium spug plug_3.jpeg", altImages: [], colorCode: "gold" },
 
             // --- ACCESSORIES & CARPETS (1 ITEM @ KSh 25,000) ---
             { id: "acc-1", name: "Heavy-Duty 3D Car Mats Set (3-Piece)", subtitle: "All-weather custom protection, washable, perfect interior fit", category: "ACCESSORIES", price: 25000, unitType: "Set", imageUrl: "./Carbets3.jpeg", altImages: ["./Carbets2.jpeg", "./Carbets.jpeg"], colorCode: "silver" }
         ];
 
+        // =====================================================================
+        // 3. NORMALIZATION, FORMATTING & STATE
+        // =====================================================================
         function normalizeProduct(raw, index = 0) {
-            const cat = ["4L", "1L", "NSK", "PLUGS", "ACCESSORIES"].includes(raw.category) ? raw.category : "4L";
+            const safeRaw = raw && typeof raw === "object" ? raw : {};
+            const cat = ["4L", "1L", "NSK", "PLUGS", "ACCESSORIES"].includes(safeRaw.category) ? safeRaw.category : "4L";
             const defaultPrice = cat === "NSK" ? 700 : (cat === "PLUGS" ? 1300 : (cat === "ACCESSORIES" ? 25000 : 2000));
-            const parsedPrice = Number(raw.price);
+            const parsedPrice = Number(safeRaw.price);
             return {
-                id: String(raw.id || `item-${index + 1}-${Date.now()}`),
-                name: String(raw.name || "Auto Part").trim(),
-                subtitle: String(raw.subtitle || "").trim(),
+                id: String(safeRaw.id || `item-${index + 1}-${Date.now()}`),
+                name: String(safeRaw.name || "Auto Part").trim(),
+                subtitle: String(safeRaw.subtitle || "").trim(),
                 category: cat,
-                categoryLabel: raw.categoryLabel || CATEGORY_LABELS[cat],
+                categoryLabel: safeRaw.categoryLabel || CATEGORY_LABELS[cat],
                 price: Number.isFinite(parsedPrice) && parsedPrice > 0 ? Math.round(parsedPrice) : defaultPrice,
-                unitType: String(raw.unitType || (cat === "NSK" ? "Pc" : "Box / Pc")).trim(),
-                imageUrl: String(raw.imageUrl || CATEGORY_BANNERS[cat]).trim(),
-                altImages: Array.isArray(raw.altImages) ? raw.altImages : [],
-                colorCode: raw.colorCode || (cat === "NSK" ? "silver" : "gold")
+                unitType: String(safeRaw.unitType || (cat === "NSK" ? "Pc" : "Box / Pc")).trim(),
+                imageUrl: String(safeRaw.imageUrl || CATEGORY_BANNERS[cat]).trim(),
+                altImages: Array.isArray(safeRaw.altImages) ? safeRaw.altImages : [],
+                colorCode: safeRaw.colorCode || (cat === "NSK" ? "silver" : "gold")
             };
         }
 
-        function loadSavedCatalog() {
+        function loadCatalog() {
             try {
                 const raw = JSON.parse(localStorage.getItem(STORAGE_CATALOG_KEY) || "null");
                 if (Array.isArray(raw) && raw.length > 0) {
                     return raw.map((item, idx) => normalizeProduct(item, idx));
                 }
             } catch (err) {
-                // Fallback to default catalog
+                // Fall back to default catalog on parse failure
             }
             return DEFAULT_PRODUCTS.map((item, idx) => normalizeProduct(item, idx));
         }
@@ -426,10 +424,7 @@
             return `KSh ${Number(amount || 0).toLocaleString("en-KE")}`;
         }
 
-        // =========================================================================
-        // 3. STATE MANAGEMENT
-        // =========================================================================
-        let PRODUCTS = loadSavedCatalog();
+        let PRODUCTS = loadCatalog();
         let currentCategory = "all";
         let searchQuery = "";
         let quantities = {};
@@ -451,6 +446,9 @@
         }
         syncQuantitiesMap();
 
+        // =====================================================================
+        // 4. IMAGE FALLBACK & SVG ILLUSTRATIONS
+        // =====================================================================
         function getAlternateImageSources(src) {
             if (!src) return [];
             const candidates = [];
@@ -464,37 +462,38 @@
 
         function handleImageFallback(imgEl) {
             if (!imgEl) return;
-            let queue = [];
             try {
-                queue = JSON.parse(imgEl.dataset.fallbackQueue || 'null');
+                let queue = [];
+                try {
+                    queue = JSON.parse(imgEl.dataset.fallbackQueue || 'null');
+                } catch (err) {
+                    queue = null;
+                }
+                if (!Array.isArray(queue)) {
+                    const extra = (imgEl.dataset.altSrcs || '')
+                        .split(',')
+                        .map(s => s.trim())
+                        .filter(Boolean);
+                    const extAlt = getAlternateImageSources(imgEl.getAttribute('src') || '');
+                    queue = [...extra, ...extAlt].filter((v, idx, arr) => arr.indexOf(v) === idx && v !== imgEl.src);
+                }
+
+                if (queue.length > 0) {
+                    const nextSrc = queue.shift();
+                    imgEl.dataset.fallbackQueue = JSON.stringify(queue);
+                    imgEl.src = nextSrc;
+                    return;
+                }
+
+                imgEl.style.display = 'none';
+                if (imgEl.nextElementSibling) {
+                    imgEl.nextElementSibling.style.display = 'flex';
+                }
             } catch (err) {
-                queue = null;
-            }
-            if (!Array.isArray(queue)) {
-                const extra = (imgEl.dataset.altSrcs || '')
-                    .split(',')
-                    .map(s => s.trim())
-                    .filter(Boolean);
-                const extAlt = getAlternateImageSources(imgEl.getAttribute('src') || '');
-                queue = [...extra, ...extAlt].filter((v, idx, arr) => arr.indexOf(v) === idx && v !== imgEl.src);
-            }
-
-            if (queue.length > 0) {
-                const nextSrc = queue.shift();
-                imgEl.dataset.fallbackQueue = JSON.stringify(queue);
-                imgEl.src = nextSrc;
-                return;
-            }
-
-            imgEl.style.display = 'none';
-            if (imgEl.nextElementSibling) {
-                imgEl.nextElementSibling.style.display = 'flex';
+                imgEl.style.display = 'none';
             }
         }
 
-        // =========================================================================
-        // 4. COLOR-CODED INLINE SVG FALLBACK GRAPHICS
-        // =========================================================================
         function getCategoryIllustration(category, colorCode = "") {
             if (category === "4L" || category === "1L") {
                 const is1L = category === "1L";
@@ -565,9 +564,9 @@
             </div>`;
         }
 
-        // =========================================================================
+        // =====================================================================
         // 5. CATALOG RENDERING & FILTERING
-        // =========================================================================
+        // =====================================================================
         function renderProducts() {
             const grid = document.getElementById('product-grid');
             const emptyState = document.getElementById('empty-state');
@@ -702,9 +701,9 @@
             if (display) display.textContent = next;
         }
 
-        // =========================================================================
-        // 6. WHATSAPP DIRECT ORDERING
-        // =========================================================================
+        // =====================================================================
+        // 6. WHATSAPP DIRECT ORDERING & MULTI-ITEM ORDER LIST
+        // =====================================================================
         function buildWhatsAppUrl(message) {
             const cleanPhone = DEFAULT_WHATSAPP_NUMBER.replace(/\D/g, '');
             return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
@@ -735,14 +734,11 @@ Please confirm availability.`;
             window.open(buildWhatsAppUrl(message), '_blank', 'noopener,noreferrer');
         }
 
-        // =========================================================================
-        // 7. MULTI-ITEM ORDER LIST (CART)
-        // =========================================================================
         function saveCart() {
             try {
                 localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cart));
             } catch (err) {
-                // Ignore storage quota errors in restricted browsers
+                // Ignore storage errors in restricted environments
             }
             updateCartUI();
         }
@@ -868,10 +864,11 @@ Please confirm availability.`;
             let grandTotal = 0;
             const lines = cart.map((item, idx) => {
                 const product = PRODUCTS.find(p => p.id === item.id);
+                if (!product) return '';
                 const subtotal = product.price * item.qty;
                 grandTotal += subtotal;
                 return `${idx + 1}. *${product.name}* (${product.categoryLabel}) — Qty: *${item.qty}* × ${formatKsh(product.price)} = *${formatKsh(subtotal)}*`;
-            });
+            }).filter(Boolean);
 
             const note = document.getElementById('customer-note').value.trim();
             let message = `Hello *Buy Choice*, I would like to order the following items:\n\n${lines.join('\n')}\n\n*Estimated Total:* ${formatKsh(grandTotal)}`;
@@ -883,9 +880,9 @@ Please confirm availability.`;
             window.open(buildWhatsAppUrl(message), '_blank', 'noopener,noreferrer');
         }
 
-        // =========================================================================
-        // 8. TOAST & INITIALIZATION
-        // =========================================================================
+        // =====================================================================
+        // 7. TOAST & INITIALIZATION
+        // =====================================================================
         let toastTimeout;
         function showToast(msg) {
             const toast = document.getElementById('toast');
@@ -898,9 +895,13 @@ Please confirm availability.`;
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            document.getElementById('current-year').textContent = new Date().getFullYear();
-            renderProducts();
-            updateCartUI();
+            try {
+                document.getElementById('current-year').textContent = new Date().getFullYear();
+                renderProducts();
+                updateCartUI();
+            } catch (err) {
+                // Keep page usable even if a non-critical element is missing
+            }
         });
     </script>
 </body>
