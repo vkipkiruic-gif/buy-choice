@@ -77,7 +77,7 @@
     <!-- Sticky Header -->
     <header class="sticky top-0 z-30 bg-[#0B1315]/95 backdrop-blur-md text-white shadow-lg border-b border-teal-500/25">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-            <!-- Buy Choice Metallic Teal BC Logo (No white border, tight sizing) -->
+            <!-- Buy Choice Metallic Teal BC Logo -->
             <a href="#" class="flex items-center gap-2 group shrink-0">
                 <div class="bc-logo-frame w-14 h-14 sm:w-16 sm:h-16 rounded-lg overflow-hidden group-hover:scale-105 transition-transform flex items-center justify-center p-1">
                     <img
@@ -110,7 +110,7 @@
                 </div>
             </div>
 
-            <!-- Order List Drawer Button (Catalog Modal removed) -->
+            <!-- Order List Drawer Button -->
             <div class="flex items-center gap-2 sm:gap-3">
                 <button
                     type="button"
@@ -325,10 +325,7 @@
         // =========================================================================
         const DEFAULT_WHATSAPP_NUMBER = "254728586868";
         const STORAGE_CATALOG_KEY = "buyChoiceCatalogV1";
-        const STORAGE_FEED_URL_KEY = "buyChoiceCatalogFeedUrlV1";
         const STORAGE_CART_KEY = "buyChoiceCart";
-
-        const AUTO_SYNC_FEED_URL = "";
 
         const CATEGORY_LABELS = {
             "4L": "Engine Oils (4 Litres)",
@@ -413,7 +410,7 @@
         function loadSavedCatalog() {
             try {
                 const raw = JSON.parse(localStorage.getItem(STORAGE_CATALOG_KEY) || "null");
-                if (Array.isArray(raw) && raw.length > 0) {
+                if (Array.isArray(raw) && raw.length === DEFAULT_PRODUCTS.length) {
                     return raw.map((item, idx) => normalizeProduct(item, idx));
                 }
             } catch (err) {
@@ -450,18 +447,6 @@
             });
         }
         syncQuantitiesMap();
-
-        function saveCatalog(productsList) {
-            PRODUCTS = productsList.map((p, idx) => normalizeProduct(p, idx));
-            syncQuantitiesMap();
-            try {
-                localStorage.setItem(STORAGE_CATALOG_KEY, JSON.stringify(PRODUCTS));
-            } catch (err) {
-                // Ignore storage quota errors
-            }
-            renderProducts();
-            updateCartUI();
-        }
 
         function getAlternateImageSources(src) {
             if (!src) return [];
@@ -896,7 +881,7 @@ Please confirm availability.`;
         }
 
         // =========================================================================
-        // 7. TOAST & INITIALIZATION
+        // 8. TOAST & INITIALIZATION
         // =========================================================================
         let toastTimeout;
         function showToast(msg) {
