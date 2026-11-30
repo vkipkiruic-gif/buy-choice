@@ -64,6 +64,10 @@
                 linear-gradient(180deg, #F8FAFC 0%, #E2E8F0 100%);
         }
         /* Tight, clean, borderless logo frame cropping out extra spacing */
+        .bc-logo-frame {
+            background: linear-gradient(135deg, #F8FAFC 0%, #E6F7F5 100%);
+            box-shadow: 0 0 0 1px rgba(46, 196, 182, 0.5), 0 4px 14px rgba(20, 145, 155, 0.28);
+        }
         .bc-logo-frame img {
             width: 100%;
             height: 100%;
@@ -78,7 +82,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
             <!-- Buy Choice Metallic Teal BC Logo (No white border, tight sizing) -->
             <a href="#" class="flex items-center gap-2 group shrink-0">
-                <div class="bc-logo-frame w-14 h-14 sm:w-16 sm:h-16 rounded-lg overflow-hidden group-hover:scale-105 transition-transform flex items-center justify-center p-1 bg-transparent">
+                <div class="bc-logo-frame w-14 h-14 sm:w-16 sm:h-16 rounded-lg overflow-hidden group-hover:scale-105 transition-transform flex items-center justify-center p-1">
                     <img
                         src="./buy-choice-logo.jpeg"
                         data-alt-srcs="./buy-choice-logo.jpg,./logo.jpeg,./logo.jpg"
@@ -194,7 +198,7 @@
                 <!-- Brand Info -->
                 <div>
                     <div class="flex items-center gap-2 mb-3">
-                        <div class="bc-logo-frame w-11 h-11 rounded-lg overflow-hidden border border-teal-400/40 flex items-center justify-center bg-transparent">
+                        <div class="bc-logo-frame w-11 h-11 rounded-lg overflow-hidden border border-teal-400/40 flex items-center justify-center p-0.5">
                             <img
                                 src="./buy-choice-logo.jpeg"
                                 data-alt-srcs="./buy-choice-logo.jpg,./logo.jpeg,./logo.jpg"
@@ -344,7 +348,7 @@
             "1L": "./WhatsApp Image 2026-11-30 at 13.08.14 (1).jpeg",
             "NSK": "./nsk-bearings.jpg",
             "PLUGS": "./iridium spug plug.jpeg",
-            "ACCESSORIES": "./3d-mats-combined.jpg"
+            "ACCESSORIES": "./Carbets3.jpeg"
         };
 
         // =========================================================================
@@ -390,7 +394,7 @@
             { id: "plug-3", name: "SC20HR11 / SK20R11 (Iridium)", subtitle: "Iridium Spark Plug - Genuine Part", category: "PLUGS", price: 2000, unitType: "Pkt / Set", imageUrl: "./iridium spug plug.jpeg", altImages: ["./spark-plugs.jpg"], colorCode: "gold" },
 
             // --- ACCESSORIES & CARPETS (1 ITEM @ KSh 25,000) ---
-            { id: "acc-1", name: "Heavy-Duty 3D Car Mats Set (3-Piece)", subtitle: "All-weather custom protection, washable, perfect interior fit", category: "ACCESSORIES", price: 25000, unitType: "Set", imageUrl: "./3d-mats-combined.jpg", altImages: ["./carpet-front.jpg", "./carpet-installed.jpg"], colorCode: "silver" }
+            { id: "acc-1", name: "Heavy-Duty 3D Car Mats Set (3-Piece)", subtitle: "All-weather custom protection, washable, perfect interior fit", category: "ACCESSORIES", price: 25000, unitType: "Set", imageUrl: "./Carbets3.jpeg", altImages: ["./Carbets2.jpeg", "./Carbets.jpeg"], colorCode: "silver" }
         ];
 
         function normalizeProduct(raw, index = 0) {
