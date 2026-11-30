@@ -366,11 +366,11 @@
             { id: "4l-16", name: "LEXUS (4L)", subtitle: "Lexus Genuine Transmission / Engine Oil", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (2).jpeg", altImages: ["./oil-gold.jpg"], colorCode: "gold" },
             { id: "4l-17", name: "MAZDA MV (4L)", subtitle: "Mazda ATF M-V Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (2).jpeg", altImages: ["./oil-red.jpg"], colorCode: "red" },
 
-            // --- ENGINE OILS - 1 LITRE (4 ITEMS @ KSh 2,000) ---
-            { id: "1l-1", name: "TIV (1L)", subtitle: "Toyota Type T-IV 1 Litre", category: "1L", price: 2000, unitType: "Can / Pc", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (1).jpeg", altImages: ["./oil-red.jpg"], colorCode: "red" },
-            { id: "1l-2", name: "TC (1L)", subtitle: "Toyota CVT Fluid 1 Litre", category: "1L", price: 2000, unitType: "Can / Pc", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14.jpeg", altImages: ["./oil-blue.jpg"], colorCode: "blue" },
-            { id: "1l-3", name: "LEXUS (1L)", subtitle: "Lexus Genuine Oil 1 Litre", category: "1L", price: 2000, unitType: "Can / Pc", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (1).jpeg", altImages: ["./oil-gold.jpg"], colorCode: "gold" },
-            { id: "1l-4", name: "NS3 (1L)", subtitle: "Nissan CVT Fluid NS-3 1 Litre", category: "1L", price: 2000, unitType: "Can / Pc", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (3).jpeg", altImages: ["./oil-blue.jpg"], colorCode: "blue" },
+            // --- ENGINE OILS - 1 LITRE (4 ITEMS @ KSh 800) ---
+            { id: "1l-1", name: "TIV (1L)", subtitle: "Toyota Type T-IV 1 Litre", category: "1L", price: 800, unitType: "Can / Pc", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (1).jpeg", altImages: ["./oil-red.jpg"], colorCode: "red" },
+            { id: "1l-2", name: "TC (1L)", subtitle: "Toyota CVT Fluid 1 Litre", category: "1L", price: 800, unitType: "Can / Pc", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14.jpeg", altImages: ["./oil-blue.jpg"], colorCode: "blue" },
+            { id: "1l-3", name: "LEXUS (1L)", subtitle: "Lexus Genuine Oil 1 Litre", category: "1L", price: 800, unitType: "Can / Pc", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (1).jpeg", altImages: ["./oil-gold.jpg"], colorCode: "gold" },
+            { id: "1l-4", name: "NS3 (1L)", subtitle: "Nissan CVT Fluid NS-3 1 Litre", category: "1L", price: 800, unitType: "Can / Pc", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (3).jpeg", altImages: ["./oil-blue.jpg"], colorCode: "blue" },
 
             // --- NSK WHEEL BEARINGS (6 ITEMS @ KSh 700) ---
             { id: "nsk-1", name: "38BWD22 (Probox)", subtitle: "NSK Wheel Bearing - Toyota Probox", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", altImages: ["./bearings-banner.jpg", "./nsk-bearings.jpeg"], colorCode: "silver" },
@@ -391,7 +391,7 @@
 
         function normalizeProduct(raw, index = 0) {
             const cat = ["4L", "1L", "NSK", "PLUGS", "ACCESSORIES"].includes(raw.category) ? raw.category : "4L";
-            const defaultPrice = cat === "NSK" ? 700 : (cat === "PLUGS" ? 1300 : (cat === "ACCESSORIES" ? 25000 : 2000));
+            const defaultPrice = cat === "NSK" ? 700 : (cat === "PLUGS" ? 1300 : (cat === "ACCESSORIES" ? 25000 : (cat === "1L" ? 800 : 2000)));
             const parsedPrice = Number(raw.price);
             return {
                 id: String(raw.id || `item-${index + 1}-${Date.now()}`),
