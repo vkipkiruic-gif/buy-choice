@@ -134,10 +134,10 @@
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
             <!-- Category Pills -->
             <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 lg:pb-0">
-                <button type="button" onclick="setCategory('all')" data-cat="all" class="cat-btn active px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition cursor-pointer bg-teal-400 text-slate-950 shadow-sm">
-                    All Products (<span id="all-count">31</span>)
-                </button>
-                <button type="button" onclick="setCategory('4L')" data-cat="4L" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-[#111D21] text-slate-200 hover:bg-[#192A30] border border-teal-500/20">
+            <button type="button" onclick="setCategory('all')" data-cat="all" class="cat-btn active px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition cursor-pointer bg-teal-400 text-slate-950 shadow-sm">
+                All Products (<span id="all-count">32</span>)
+            </button>
+            <button type="button" onclick="setCategory('4L')" data-cat="4L" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-[#111D21] text-slate-200 hover:bg-[#192A30] border border-teal-500/20">
                     Engine Oils (4 Litres)
                 </button>
                 <button type="button" onclick="setCategory('1L')" data-cat="1L" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-[#111D21] text-slate-200 hover:bg-[#192A30] border border-teal-500/20">
@@ -156,7 +156,7 @@
 
             <!-- Item Counter & Reset -->
             <div class="flex items-center justify-between sm:justify-end gap-3 text-sm text-slate-400">
-                <span id="results-count" class="font-medium">Showing 31 items</span>
+                <span id="results-count" class="font-medium">Showing 32 items</span>
                 <button id="clear-filters-btn" type="button" onclick="resetFilters()" class="hidden text-teal-400 hover:text-teal-300 font-semibold underline cursor-pointer">
                     Clear search
                 </button>
@@ -368,22 +368,23 @@
 
             // --- ENGINE OILS - 1 LITRE (4 ITEMS @ KSh 800) ---
             { id: "1l-1", name: "TIV (1L)", subtitle: "Toyota Type T-IV 1 Litre", category: "1L", price: 800, unitType: "Can / Pc", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (1).jpeg", altImages: ["./oil-red.jpg"], colorCode: "red" },
-            { id: "1l-2", name: "TC (1L)", subtitle: "Toyota CVT Fluid 1 Litre", category: "1L", price: 800, unitType: "Can / Pc", imageUrl: "./TC.jpeg", altImages: ["./oil-blue.jpg"], colorCode: "blue" },
+            { id: "1l-2", name: "TC (1L)", subtitle: "Toyota CVT Fluid 1 Litre", category: "1L", price: 800, unitType: "Can / Pc", imageUrl: "./TC 1L.jpeg", altImages: ["./TC.jpeg", "./oil-blue.jpg"], colorCode: "blue" },
             { id: "1l-3", name: "LEXUS (1L)", subtitle: "Lexus Genuine Oil 1 Litre", category: "1L", price: 800, unitType: "Can / Pc", imageUrl: "./Lexus 1L.jpeg", altImages: ["./oil-gold.jpg"], colorCode: "gold" },
             { id: "1l-4", name: "NS3 (1L)", subtitle: "Nissan CVT Fluid NS-3 1 Litre", category: "1L", price: 800, unitType: "Can / Pc", imageUrl: "./NS 3 1L.jpeg", altImages: ["./oil-blue.jpg"], colorCode: "blue" },
 
             // --- NSK WHEEL BEARINGS (6 ITEMS @ KSh 700) ---
-            { id: "nsk-1", name: "38BWD22 (Probox)", subtitle: "NSK Wheel Bearing - Toyota Probox", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", altImages: ["./bearings-banner.jpg", "./nsk-bearings.jpeg"], colorCode: "silver" },
-            { id: "nsk-2", name: "40BWD12 (NZE)", subtitle: "NSK Wheel Bearing - Toyota NZE", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", altImages: ["./bearings-banner.jpg", "./nsk-bearings.jpeg"], colorCode: "silver" },
-            { id: "nsk-3", name: "38BWD01 (AE80 / Nyoka)", subtitle: "NSK Wheel Bearing - Toyota AE80 / Nyoka", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", altImages: ["./bearings-banner.jpg", "./nsk-bearings.jpeg"], colorCode: "silver" },
-            { id: "nsk-4", name: "40BWD17 (Vitz with Magnet)", subtitle: "NSK ABS Wheel Bearing - Toyota Vitz", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", altImages: ["./bearings-banner.jpg", "./nsk-bearings.jpeg"], colorCode: "silver" },
-            { id: "nsk-5", name: "43BWD06 (Noah / Voxy)", subtitle: "NSK Wheel Bearing - Toyota Noah / Voxy", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", altImages: ["./bearings-banner.jpg", "./nsk-bearings.jpeg"], colorCode: "silver" },
-            { id: "nsk-6", name: "38BWD12 (AE 100)", subtitle: "NSK Wheel Bearing - Toyota AE 100", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", altImages: ["./bearings-banner.jpg", "./nsk-bearings.jpeg"], colorCode: "silver" },
+            { id: "nsk-1", name: "38BWD22 (3871)", subtitle: "NSK Wheel Bearing - Toyota Probox", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", altImages: ["./bearings-banner.jpg", "./nsk-bearings.jpeg"], colorCode: "silver" },
+            { id: "nsk-2", name: "40BWD12 (4074)", subtitle: "NSK Wheel Bearing - Toyota NZE", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", altImages: ["./bearings-banner.jpg", "./nsk-bearings.jpeg"], colorCode: "silver" },
+            { id: "nsk-3", name: "38BWD01 (3874)", subtitle: "NSK Wheel Bearing - Toyota AE80 / Nyoka", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", altImages: ["./bearings-banner.jpg", "./nsk-bearings.jpeg"], colorCode: "silver" },
+            { id: "nsk-4", name: "40BWD17 (4075)", subtitle: "NSK ABS Wheel Bearing - Toyota Vitz", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", altImages: ["./bearings-banner.jpg", "./nsk-bearings.jpeg"], colorCode: "silver" },
+            { id: "nsk-5", name: "43BWD06 (4382)", subtitle: "NSK Wheel Bearing - Toyota Noah / Voxy", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", altImages: ["./bearings-banner.jpg", "./nsk-bearings.jpeg"], colorCode: "silver" },
+            { id: "nsk-6", name: "38BWD12 (3872)", subtitle: "NSK Wheel Bearing - Toyota AE 100", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", altImages: ["./bearings-banner.jpg", "./nsk-bearings.jpeg"], colorCode: "silver" },
 
             // --- SPARK PLUGS (IRIDIUM @ KSh 2,000, NORMAL @ KSh 1,300) ---
             { id: "plug-1", name: "K16R-U11 (01164)", subtitle: "Normal Spark Plug - Part #01164", category: "PLUGS", price: 1300, unitType: "Pkt / Set", imageUrl: "./normal spug plug.jpeg", altImages: ["./spark-plugs.jpg"], colorCode: "blue" },
-            { id: "plug-2", name: "K16TR11 (01192)", subtitle: "Normal Twin-Tip Spark Plug - Part #01192", category: "PLUGS", price: 1300, unitType: "Pkt / Set", imageUrl: "./normal spug plug.jpeg", altImages: ["./spark-plugs.jpg"], colorCode: "blue" },
-            { id: "plug-3", name: "SC20HR11 / SK20R11 (Iridium)", subtitle: "Iridium Spark Plug - Genuine Part", category: "PLUGS", price: 2000, unitType: "Pkt / Set", imageUrl: "./iridium spug plug.jpeg", altImages: ["./spark-plugs.jpg"], colorCode: "gold" },
+            { id: "plug-2", name: "K16TR11 (01192)", subtitle: "Normal Twin-Tip Spark Plug - Part #01192", category: "PLUGS", price: 1300, unitType: "Pkt / Set", imageUrl: "./K16TR11.jpeg", altImages: ["./normal spug plug.jpeg", "./spark-plugs.jpg"], colorCode: "blue" },
+            { id: "plug-3", name: "SC20HR11(01253)", subtitle: "Iridium Spark Plug - Genuine Part", category: "PLUGS", price: 2000, unitType: "Pkt / Set", imageUrl: "./SC20HR11.jpeg", altImages: ["./iridium spug plug.jpeg", "./spark-plugs.jpg"], colorCode: "gold" },
+            { id: "plug-4", name: "SK20HR11(01191)", subtitle: "Iridium Spark Plug - Genuine Part", category: "PLUGS", price: 2000, unitType: "Pkt / Set", imageUrl: "./SK20HR11.jpeg", altImages: ["./iridium spug plug.jpeg", "./spark-plugs.jpg"], colorCode: "gold" },
 
             // --- ACCESSORIES & CARPETS (1 ITEM @ KSh 25,000) ---
             { id: "acc-1", name: "Heavy-Duty 3D Car Mats Set (3-Piece)", subtitle: "All-weather custom protection, washable, perfect interior fit", category: "ACCESSORIES", price: 25000, unitType: "Set", imageUrl: "./Carbets3.jpeg", altImages: ["./Carbets2.jpeg", "./Carbets.jpeg"], colorCode: "silver" }
