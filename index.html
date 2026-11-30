@@ -35,13 +35,47 @@
         window.handleImageFallback = function handleImageFallback(imgEl) {
             if (!imgEl) return;
             try {
+                let queue = [];
+                if (imgEl.dataset.fallbackQueue) {
+                    queue = JSON.parse(imgEl.dataset.fallbackQueue);
+                } else {
+                    const currentSrc = imgEl.getAttribute("src") || "";
+                    const extras = (imgEl.dataset.altSrcs || "")
+                        .split(",")
+                        .map(function (s) { return s.trim(); })
+                        .filter(Boolean);
+                    const swappedExt = [];
+                    if (currentSrc.endsWith(".jpg")) {
+                        swappedExt.push(currentSrc.slice(0, -4) + ".jpeg");
+                    } else if (currentSrc.endsWith(".jpeg")) {
+                        swappedExt.push(currentSrc.slice(0, -5) + ".jpg");
+                    }
+                    queue = [...extras, ...swappedExt].filter(function (src, idx, arr) {
+                        return arr.indexOf(src) === idx && src !== currentSrc;
+                    });
+                }
+
+                while (queue.length > 0) {
+                    const nextSrc = queue.shift();
+                    if (nextSrc && nextSrc !== imgEl.getAttribute("src")) {
+                        imgEl.dataset.fallbackQueue = JSON.stringify(queue);
+                        imgEl.setAttribute("src", nextSrc);
+                        return;
+                    }
+                }
+
+                imgEl.dataset.fallbackQueue = JSON.stringify([]);
                 imgEl.onerror = null;
-                imgEl.style.display = 'none';
+                imgEl.style.display = "none";
                 if (imgEl.nextElementSibling) {
-                    imgEl.nextElementSibling.style.display = 'flex';
+                    imgEl.nextElementSibling.style.display = "flex";
                 }
             } catch (err) {
-                imgEl.style.display = 'none';
+                imgEl.onerror = null;
+                imgEl.style.display = "none";
+                if (imgEl.nextElementSibling) {
+                    imgEl.nextElementSibling.style.display = "flex";
+                }
             }
         };
     </script>
@@ -419,37 +453,41 @@
         };
 
         const DEFAULT_PRODUCTS = [
-            { id: "4l-1", name: "TIV RED (4L)", subtitle: "Toyota Type T-IV Transmission Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (2).jpeg", colorCode: "red" },
-            { id: "4l-2", name: "GREEN (4L)", subtitle: "Engine / Transmission Oil", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (3).jpeg", colorCode: "green" },
-            { id: "4l-3", name: "TC (4L)", subtitle: "Toyota CVT Transmission Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14.jpeg", colorCode: "blue" },
-            { id: "4l-4", name: "NS2 (4L)", subtitle: "Nissan CVT Fluid NS-2", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (3).jpeg", colorCode: "blue" },
-            { id: "4l-5", name: "WS (4L)", subtitle: "Toyota World Standard ATF", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (2).jpeg", colorCode: "gold" },
-            { id: "4l-6", name: "HMMF (4L)", subtitle: "Honda Multi Matic Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15.jpeg", colorCode: "gold" },
-            { id: "4l-7", name: "GREEN 2 (4L)", subtitle: "Special Green Formulation", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (2).jpeg", colorCode: "green" },
-            { id: "4l-8", name: "SUBARU ATF (4L)", subtitle: "Subaru Automatic Transmission Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (2).jpeg", colorCode: "red" },
-            { id: "4l-9", name: "SUBARU CVT (4L)", subtitle: "Subaru Lineartronic CVT Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (2).jpeg", colorCode: "blue" },
-            { id: "4l-10", name: "HCF-2 (4L)", subtitle: "Honda CVT HCF-2 Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15.jpeg", colorCode: "gold" },
-            { id: "4l-11", name: "J1 (4L)", subtitle: "Nissan Matic Fluid J", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (3).jpeg", colorCode: "red" },
-            { id: "4l-12", name: "DW 1 (4L)", subtitle: "Honda ATF DW-1", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15.jpeg", colorCode: "red" },
-            { id: "4l-13", name: "FE (4L)", subtitle: "Fuel Economy Engine Oil", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (3).jpeg", colorCode: "green" },
-            { id: "4l-14", name: "SP3 (4L)", subtitle: "Mitsubishi / Hyundai SP-III ATF", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (1).jpeg", colorCode: "red" },
-            { id: "4l-15", name: "MATIC J (4L)", subtitle: "Nissan Matic J Transmission Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (3).jpeg", colorCode: "red" },
-            { id: "4l-16", name: "LEXUS (4L)", subtitle: "Lexus Genuine Transmission / Engine Oil", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (2).jpeg", colorCode: "gold" },
-            { id: "4l-17", name: "MAZDA MV (4L)", subtitle: "Mazda ATF M-V Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (2).jpeg", colorCode: "red" },
-            { id: "1l-1", name: "TIV (1L)", subtitle: "Toyota Type T-IV 1 Litre", category: "1L", price: 2000, unitType: "Can / Pc", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (1).jpeg", colorCode: "red" },
-            { id: "1l-2", name: "TC (1L)", subtitle: "Toyota CVT Fluid 1 Litre", category: "1L", price: 2000, unitType: "Can / Pc", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14.jpeg", colorCode: "blue" },
-            { id: "1l-3", name: "LEXUS (1L)", subtitle: "Lexus Genuine Oil 1 Litre", category: "1L", price: 2000, unitType: "Can / Pc", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (1).jpeg", colorCode: "gold" },
-            { id: "1l-4", name: "NS3 (1L)", subtitle: "Nissan CVT Fluid NS-3 1 Litre", category: "1L", price: 2000, unitType: "Can / Pc", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (3).jpeg", colorCode: "blue" },
-            { id: "nsk-1", name: "38BWD22 (Probox)", subtitle: "NSK Wheel Bearing - Toyota Probox", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", colorCode: "silver" },
-            { id: "nsk-2", name: "40BWD12 (NZE)", subtitle: "NSK Wheel Bearing - Toyota NZE", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", colorCode: "silver" },
-            { id: "nsk-3", name: "38BWD01 (AE80 / Nyoka)", subtitle: "NSK Wheel Bearing - Toyota AE80 / Nyoka", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", colorCode: "silver" },
-            { id: "nsk-4", name: "40BWD17 (Vitz with Magnet)", subtitle: "NSK ABS Wheel Bearing - Toyota Vitz", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", colorCode: "silver" },
-            { id: "nsk-5", name: "43BWD06 (Noah / Voxy)", subtitle: "NSK Wheel Bearing - Toyota Noah / Voxy", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", colorCode: "silver" },
-            { id: "nsk-6", name: "38BWD12 (AE 100)", subtitle: "NSK Wheel Bearing - Toyota AE 100", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", colorCode: "silver" },
-            { id: "plug-1", name: "K16R-U11 (01164)", subtitle: "Normal Spark Plug - Part #01164", category: "PLUGS", price: 1300, unitType: "Pkt / Set", imageUrl: "./normal spug plug.jpeg", colorCode: "blue" },
-            { id: "plug-2", name: "K16TR11 (01192)", subtitle: "Normal Twin-Tip Spark Plug - Part #01192", category: "PLUGS", price: 1300, unitType: "Pkt / Set", imageUrl: "./normal spug plug.jpeg", colorCode: "blue" },
-            { id: "plug-3", name: "SC20HR11 / SK20R11 (Iridium)", subtitle: "Iridium Spark Plug - Genuine Part", category: "PLUGS", price: 2000, unitType: "Pkt / Set", imageUrl: "./iridium spug plug.jpeg", colorCode: "gold" }
+            { id: "4l-1", name: "TIV RED (4L)", subtitle: "Toyota Type T-IV Transmission Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (2).jpeg", altImages: ["./oil-red.jpg"], colorCode: "red" },
+            { id: "4l-2", name: "GREEN (4L)", subtitle: "Engine / Transmission Oil", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (3).jpeg", altImages: ["./oil-green.jpg"], colorCode: "green" },
+            { id: "4l-3", name: "TC (4L)", subtitle: "Toyota CVT Transmission Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14.jpeg", altImages: ["./oil-blue.jpg"], colorCode: "blue" },
+            { id: "4l-4", name: "NS2 (4L)", subtitle: "Nissan CVT Fluid NS-2", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (3).jpeg", altImages: ["./oil-blue.jpg"], colorCode: "blue" },
+            { id: "4l-5", name: "WS (4L)", subtitle: "Toyota World Standard ATF", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (2).jpeg", altImages: ["./oil-gold.jpg"], colorCode: "gold" },
+            { id: "4l-6", name: "HMMF (4L)", subtitle: "Honda Multi Matic Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15.jpeg", altImages: ["./oil-gold.jpg"], colorCode: "gold" },
+            { id: "4l-7", name: "GREEN 2 (4L)", subtitle: "Special Green Formulation", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (2).jpeg", altImages: ["./oil-green.jpg"], colorCode: "green" },
+            { id: "4l-8", name: "SUBARU ATF (4L)", subtitle: "Subaru Automatic Transmission Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (2).jpeg", altImages: ["./oil-red.jpg"], colorCode: "red" },
+            { id: "4l-9", name: "SUBARU CVT (4L)", subtitle: "Subaru Lineartronic CVT Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (2).jpeg", altImages: ["./oil-blue.jpg"], colorCode: "blue" },
+            { id: "4l-10", name: "HCF-2 (4L)", subtitle: "Honda CVT HCF-2 Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15.jpeg", altImages: ["./oil-gold.jpg"], colorCode: "gold" },
+            { id: "4l-11", name: "J1 (4L)", subtitle: "Nissan Matic Fluid J", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (3).jpeg", altImages: ["./oil-red.jpg"], colorCode: "red" },
+            { id: "4l-12", name: "DW 1 (4L)", subtitle: "Honda ATF DW-1", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15.jpeg", altImages: ["./oil-red.jpg"], colorCode: "red" },
+            { id: "4l-13", name: "FE (4L)", subtitle: "Fuel Economy Engine Oil", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (3).jpeg", altImages: ["./oil-green.jpg"], colorCode: "green" },
+            { id: "4l-14", name: "SP3 (4L)", subtitle: "Mitsubishi / Hyundai SP-III ATF", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (1).jpeg", altImages: ["./oil-red.jpg"], colorCode: "red" },
+            { id: "4l-15", name: "MATIC J (4L)", subtitle: "Nissan Matic J Transmission Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (3).jpeg", altImages: ["./oil-red.jpg"], colorCode: "red" },
+            { id: "4l-16", name: "LEXUS (4L)", subtitle: "Lexus Genuine Transmission / Engine Oil", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (2).jpeg", altImages: ["./oil-gold.jpg"], colorCode: "gold" },
+            { id: "4l-17", name: "MAZDA MV (4L)", subtitle: "Mazda ATF M-V Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (2).jpeg", altImages: ["./oil-red.jpg"], colorCode: "red" },
+            { id: "1l-1", name: "TIV (1L)", subtitle: "Toyota Type T-IV 1 Litre", category: "1L", price: 2000, unitType: "Can / Pc", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (1).jpeg", altImages: ["./oil-red.jpg"], colorCode: "red" },
+            { id: "1l-2", name: "TC (1L)", subtitle: "Toyota CVT Fluid 1 Litre", category: "1L", price: 2000, unitType: "Can / Pc", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14.jpeg", altImages: ["./oil-blue.jpg"], colorCode: "blue" },
+            { id: "1l-3", name: "LEXUS (1L)", subtitle: "Lexus Genuine Oil 1 Litre", category: "1L", price: 2000, unitType: "Can / Pc", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (1).jpeg", altImages: ["./oil-gold.jpg"], colorCode: "gold" },
+            { id: "1l-4", name: "NS3 (1L)", subtitle: "Nissan CVT Fluid NS-3 1 Litre", category: "1L", price: 2000, unitType: "Can / Pc", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (3).jpeg", altImages: ["./oil-blue.jpg"], colorCode: "blue" },
+            { id: "nsk-1", name: "38BWD22 (Probox)", subtitle: "NSK Wheel Bearing - Toyota Probox", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", altImages: ["./nsk-bearings.jpeg", "./bearings-banner.jpg"], colorCode: "silver" },
+            { id: "nsk-2", name: "40BWD12 (NZE)", subtitle: "NSK Wheel Bearing - Toyota NZE", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", altImages: ["./nsk-bearings.jpeg", "./bearings-banner.jpg"], colorCode: "silver" },
+            { id: "nsk-3", name: "38BWD01 (AE80 / Nyoka)", subtitle: "NSK Wheel Bearing - Toyota AE80 / Nyoka", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", altImages: ["./nsk-bearings.jpeg", "./bearings-banner.jpg"], colorCode: "silver" },
+            { id: "nsk-4", name: "40BWD17 (Vitz with Magnet)", subtitle: "NSK ABS Wheel Bearing - Toyota Vitz", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", altImages: ["./nsk-bearings.jpeg", "./bearings-banner.jpg"], colorCode: "silver" },
+            { id: "nsk-5", name: "43BWD06 (Noah / Voxy)", subtitle: "NSK Wheel Bearing - Toyota Noah / Voxy", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", altImages: ["./nsk-bearings.jpeg", "./bearings-banner.jpg"], colorCode: "silver" },
+            { id: "nsk-6", name: "38BWD12 (AE 100)", subtitle: "NSK Wheel Bearing - Toyota AE 100", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", altImages: ["./nsk-bearings.jpeg", "./bearings-banner.jpg"], colorCode: "silver" },
+            { id: "plug-1", name: "K16R-U11 (01164)", subtitle: "Normal Spark Plug - Part #01164", category: "PLUGS", price: 1300, unitType: "Pkt / Set", imageUrl: "./normal spug plug.jpeg", altImages: ["./spark-plugs.jpg"], colorCode: "blue" },
+            { id: "plug-2", name: "K16TR11 (01192)", subtitle: "Normal Twin-Tip Spark Plug - Part #01192", category: "PLUGS", price: 1300, unitType: "Pkt / Set", imageUrl: "./normal spug plug.jpeg", altImages: ["./spark-plugs.jpg"], colorCode: "blue" },
+            { id: "plug-3", name: "SC20HR11 / SK20R11 (Iridium)", subtitle: "Iridium Spark Plug - Genuine Part", category: "PLUGS", price: 2000, unitType: "Pkt / Set", imageUrl: "./iridium spug plug.jpeg", altImages: ["./spark-plugs.jpg"], colorCode: "gold" }
         ];
+
+        function formatKsh(amount) {
+            return `KSh ${Number(amount || 0).toLocaleString("en-KE")}`;
+        }
 
         function normalizeProduct(raw, index = 0) {
             const cat = CATEGORY_LABELS[raw.category] ? raw.category : "4L";
@@ -464,6 +502,7 @@
                 price: Number.isFinite(parsedPrice) && parsedPrice > 0 ? Math.round(parsedPrice) : defaultPrice,
                 unitType: String(raw.unitType || (cat === "NSK" ? "Pc" : "Box / Pc")).trim(),
                 imageUrl: String(raw.imageUrl || CATEGORY_BANNERS[cat] || "./WhatsApp Image 2026-11-30 at 13.08.14 (2).jpeg").trim(),
+                altImages: Array.isArray(raw.altImages) ? raw.altImages : [],
                 colorCode: raw.colorCode || "gold"
             };
         }
@@ -478,10 +517,6 @@
                 // Fallback to default catalog
             }
             return DEFAULT_PRODUCTS.map((item, idx) => normalizeProduct(item, idx));
-        }
-
-        function formatKsh(amount) {
-            return `KSh ${Number(amount || 0).toLocaleString("en-KE")}`;
         }
 
         let PRODUCTS = loadSavedCatalog();
@@ -512,11 +547,68 @@
             try {
                 localStorage.setItem(STORAGE_CATALOG_KEY, JSON.stringify(PRODUCTS));
             } catch (err) {
-                // Ignore storage errors
+                // Ignore storage quota errors
             }
             refreshCatalogExportBox();
             renderProducts();
             updateCartUI();
+        }
+
+        function getCategoryIllustration(category, colorCode = "") {
+            if (category === "4L" || category === "1L") {
+                const is1L = category === "1L";
+                const palettes = {
+                    red:   { stroke: "#DC2626", fill: "#FEF2F2", badgeBg: "bg-red-100",     badgeText: "text-red-800",     label: is1L ? "Red Oil • 1L"    : "Red Oil • 4L" },
+                    green: { stroke: "#16A34A", fill: "#F0FDF4", badgeBg: "bg-emerald-100", badgeText: "text-emerald-800", label: is1L ? "Green Oil • 1L"  : "Green Oil • 4L" },
+                    blue:  { stroke: "#2563EB", fill: "#EFF6FF", badgeBg: "bg-blue-100",    badgeText: "text-blue-800",    label: is1L ? "Blue Fluid • 1L" : "Blue Fluid • 4L" },
+                    gold:  { stroke: "#D97706", fill: "#FFFBEB", badgeBg: "bg-amber-100",   badgeText: "text-amber-800",   label: is1L ? "Gold Fluid • 1L" : "Gold Fluid • 4L" }
+                };
+                const pal = palettes[colorCode] || { stroke: "#D97706", fill: "#FFFBEB", badgeBg: "bg-amber-100", badgeText: "text-amber-900", label: is1L ? "1 Litre Can" : "4 Litre Can" };
+
+                return `
+                <div class="flex flex-col items-center justify-center" style="color:${pal.stroke}">
+                    <svg class="w-16 h-16 drop-shadow-xs" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                        <rect x="15" y="16" width="34" height="40" rx="5" fill="${pal.fill}" stroke="currentColor" stroke-width="3"/>
+                        <path d="M24 16V11C24 9.9 24.9 9 26 9H34C35.1 9 36 9.9 36 11V16" stroke="currentColor" stroke-width="3"/>
+                        <path d="M39 22H44V34H39" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M32 28C32 28 26.5 35 26.5 39C26.5 42.0376 28.9624 44.5 32 44.5C35.0376 44.5 37.5 42.0376 37.5 39C37.5 35 32 28 32 28Z" fill="currentColor"/>
+                    </svg>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider ${pal.badgeText} mt-1.5 ${pal.badgeBg} px-2.5 py-0.5 rounded-full">${pal.label}</span>
+                </div>`;
+            }
+
+            if (category === "NSK") {
+                return `
+                <div class="flex flex-col items-center justify-center text-slate-800">
+                    <svg class="w-16 h-16 drop-shadow-xs" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                        <circle cx="32" cy="32" r="22" fill="#F1F5F9" stroke="currentColor" stroke-width="3.5"/>
+                        <circle cx="32" cy="32" r="11" fill="#FFFFFF" stroke="currentColor" stroke-width="3.5"/>
+                        <circle cx="32" cy="15.5" r="2.5" fill="#14919B"/>
+                        <circle cx="32" cy="48.5" r="2.5" fill="#14919B"/>
+                        <circle cx="15.5" cy="32" r="2.5" fill="#14919B"/>
+                        <circle cx="48.5" cy="32" r="2.5" fill="#14919B"/>
+                        <circle cx="20.3" cy="20.3" r="2.5" fill="#14919B"/>
+                        <circle cx="43.7" cy="43.7" r="2.5" fill="#14919B"/>
+                        <circle cx="43.7" cy="20.3" r="2.5" fill="#14919B"/>
+                        <circle cx="20.3" cy="43.7" r="2.5" fill="#14919B"/>
+                    </svg>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-800 mt-1.5 bg-slate-200 px-2.5 py-0.5 rounded-full">NSK Bearing</span>
+                </div>`;
+            }
+
+            return `
+            <div class="flex flex-col items-center justify-center text-teal-900">
+                <svg class="w-16 h-16 drop-shadow-xs" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <rect x="28" y="8" width="8" height="8" rx="2" fill="#CCFBF1" stroke="currentColor" stroke-width="2.5"/>
+                    <rect x="25" y="16" width="14" height="16" rx="2" fill="#FFFFFF" stroke="currentColor" stroke-width="2.5"/>
+                    <line x1="25" y1="21" x2="39" y2="21" stroke="currentColor" stroke-width="2"/>
+                    <line x1="25" y1="26" x2="39" y2="26" stroke="currentColor" stroke-width="2"/>
+                    <rect x="23" y="32" width="18" height="7" rx="1.5" fill="#14919B"/>
+                    <rect x="27" y="39" width="10" height="11" fill="#CCFBF1" stroke="currentColor" stroke-width="2.5"/>
+                    <path d="M32 50V55H36V52" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-teal-900 mt-1.5 bg-teal-100 px-2.5 py-0.5 rounded-full">Spark Plug</span>
+            </div>`;
         }
 
         function renderProducts() {
@@ -554,19 +646,19 @@
             grid.innerHTML = filtered.map(product => {
                 const qty = Number(quantities[product.id]) || 1;
                 const activeImage = product.imageUrl || CATEGORY_BANNERS[product.category] || "./WhatsApp Image 2026-11-30 at 13.08.14 (2).jpeg";
+                const altSources = Array.isArray(product.altImages) ? product.altImages.join(",") : "";
 
                 return `
                 <article class="bg-[#111D21] rounded-2xl border border-slate-700/70 hover:border-teal-400/55 shadow-sm hover:shadow-xl transition-all duration-200 flex flex-col overflow-hidden group">
                     <div class="relative h-48 studio-photo-stage border-b border-teal-500/20 flex items-center justify-center overflow-hidden">
                         <img
                             src="${activeImage}"
+                            data-alt-srcs="${altSources}"
                             alt="${product.name}"
                             onerror="handleImageFallback(this)"
                             class="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-300"
                         >
-                        <div class="hidden w-full h-full items-center justify-center p-4 text-center">
-                            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-800 bg-teal-100 px-3 py-1 rounded-full">${product.name}</span>
-                        </div>
+                        <div class="hidden w-full h-full items-center justify-center p-4 text-center">${getCategoryIllustration(product.category, product.colorCode)}</div>
                         <span class="absolute top-3 left-3 bg-[#0B1315]/90 text-teal-300 text-[11px] font-bold px-2.5 py-1 rounded-lg border border-teal-400/35">
                             ${product.categoryLabel}
                         </span>
