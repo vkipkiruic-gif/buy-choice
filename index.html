@@ -59,39 +59,19 @@
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-orange-500 selection:text-white flex flex-col min-h-screen">
 
     <!-- ===================================================================== -->
-    <!-- CONFIGURATION GUIDE FOR STORE OWNER (GITHUB PAGES READY):             -->
-    <!-- 1. Scroll down to the <script> section at the bottom of this file.    -->
-    <!-- 2. Find `DEFAULT_WHATSAPP_NUMBER = "254700000000";`                  -->
-    <!-- 3. Replace 254700000000 with your real number (country code + number, -->
-    <!--    NO '+' sign or spaces, e.g., 254712345678).                        -->
-    <!-- 4. Upload `index.html` together with `oils-banner.jpg`,               -->
-    <!--    `bearings-banner.jpg`, and `plugs-banner.jpg` to GitHub.           -->
+    <!-- WHATSAPP NUMBER CONFIGURATION:                                        -->
+    <!-- Edit `WHATSAPP_NUMBER` inside the <script> tag at the bottom of this  -->
+    <!-- file using your country code + number without '+' or spaces.           -->
     <!-- ===================================================================== -->
 
-    <!-- Owner Configuration Notice Banner -->
-    <div id="owner-banner" class="bg-amber-500 text-slate-950 text-xs sm:text-sm py-2 px-4 shadow-sm relative z-40">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2 font-medium">
-                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                <span>Store Owner Setup: Orders currently route to <strong id="banner-phone-display" class="underline font-bold">254700000000</strong>.</span>
-            </div>
-            <div class="flex items-center gap-2">
-                <button onclick="downloadLogoPNG()" class="bg-white text-slate-900 hover:bg-slate-100 px-3 py-1 rounded-md text-xs font-bold transition cursor-pointer shadow-2xs">
-                    Download Logo (PNG)
-                </button>
-                <button onclick="openSettingsModal()" class="bg-slate-900 text-white hover:bg-slate-800 px-3 py-1 rounded-md text-xs font-semibold transition cursor-pointer">
-                    Set WhatsApp Number
-                </button>
-                <button onclick="document.getElementById('owner-banner').style.display='none'" class="text-slate-900 hover:text-slate-700 p-1 rounded cursor-pointer" title="Dismiss banner">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-        </div>
-            <!-- Brand Logo (Crisp Embedded SVG Car + Gear Emblem + Optional logo.png Support) -->
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 bg-brand-navy/95 backdrop-blur-md text-white shadow-lg border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+            <!-- Brand Logo (Crisp Embedded SVG Car + Gear Emblem + Optional logo.jpeg Support) -->
             <a href="#" class="flex items-center gap-3 group shrink-0">
                 <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden shadow-md group-hover:scale-105 transition-transform bg-slate-900 border border-orange-500/40 flex items-center justify-center">
-                    <img src="./logo.png" alt="Buy Choice Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" class="w-full h-full object-cover">
-                    <svg id="brand-logo-svg" class="w-full h-full" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <img src="./logo.jpeg" alt="Buy Choice Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" class="w-full h-full object-cover">
+                    <svg class="w-full h-full" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <defs>
                             <linearGradient id="bcCarBg" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
                                 <stop offset="0%" stop-color="#0F172A"/>
@@ -129,14 +109,8 @@
                 </div>
             </div>
 
-            <!-- Action Buttons -->
+            <!-- Order List Button -->
             <div class="flex items-center gap-2 sm:gap-3">
-                <!-- Settings Trigger -->
-                <button onclick="openSettingsModal()" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition cursor-pointer" title="WhatsApp & Store Settings">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
-                </button>
-
-                <!-- Order List / Cart Button -->
                 <button onclick="toggleCartDrawer(true)" class="relative flex items-center gap-2 bg-orange-600 hover:bg-orange-500 text-white font-semibold px-3.5 sm:px-4 py-2.5 rounded-xl shadow-md transition cursor-pointer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
                     <span class="hidden sm:inline text-sm">Order List</span>
@@ -193,7 +167,7 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-10 pt-8 border-t border-slate-700/60">
                 <!-- Card 1: Engine & ATF Oils -->
                 <div onclick="setCategory('4L'); scrollToCatalog()" class="group relative h-36 rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-800 cursor-pointer shadow-lg">
-                    <img src="./oils-banner.jpg" alt="4L & 1L Engine and Transmission Oils" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover opacity-65 group-hover:scale-105 transition-transform duration-300">
+                    <img src="./oil-red.jpeg" alt="4L & 1L Engine and Transmission Oils" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover opacity-65 group-hover:scale-105 transition-transform duration-300">
                     <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/75 to-orange-950/50"></div>
                     <div class="relative z-10 p-5 h-full flex flex-col justify-between">
                         <span class="inline-block w-fit text-[10px] font-extrabold uppercase tracking-wider bg-orange-600 text-white px-2.5 py-0.5 rounded-full">21 Varieties in Stock</span>
@@ -206,7 +180,7 @@
 
                 <!-- Card 2: NSK Wheel Bearings -->
                 <div onclick="setCategory('NSK'); scrollToCatalog()" class="group relative h-36 rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-800 cursor-pointer shadow-lg">
-                    <img src="./bearings-banner.jpg" alt="Genuine NSK Wheel Bearings" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover opacity-65 group-hover:scale-105 transition-transform duration-300">
+                    <img src="./bearings-banner.jpeg" alt="Genuine NSK Wheel Bearings" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover opacity-65 group-hover:scale-105 transition-transform duration-300">
                     <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/75 to-sky-950/50"></div>
                     <div class="relative z-10 p-5 h-full flex flex-col justify-between">
                         <span class="inline-block w-fit text-[10px] font-extrabold uppercase tracking-wider bg-sky-600 text-white px-2.5 py-0.5 rounded-full">Precision Japanese Steel</span>
@@ -219,7 +193,7 @@
 
                 <!-- Card 3: Spark Plugs -->
                 <div onclick="setCategory('PLUGS'); scrollToCatalog()" class="group relative h-36 rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-800 cursor-pointer shadow-lg">
-                    <img src="./plugs-banner.jpg" alt="Iridium & Standard Spark Plugs" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover opacity-65 group-hover:scale-105 transition-transform duration-300">
+                    <img src="./plugs-banner.jpeg" alt="Iridium & Standard Spark Plugs" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover opacity-65 group-hover:scale-105 transition-transform duration-300">
                     <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/75 to-emerald-950/50"></div>
                     <div class="relative z-10 p-5 h-full flex flex-col justify-between">
                         <span class="inline-block w-fit text-[10px] font-extrabold uppercase tracking-wider bg-emerald-600 text-white px-2.5 py-0.5 rounded-full">High-Ignition Performance</span>
@@ -296,22 +270,20 @@
                 <!-- Brand Info -->
                 <div>
                     <div class="flex items-center gap-2.5 mb-3">
-                        <div class="w-8 h-8 rounded-lg bg-orange-600 flex items-center justify-center text-white font-bold">BC</div>
+                        <div class="w-9 h-9 rounded-xl bg-slate-900 border border-orange-500/40 flex items-center justify-center overflow-hidden">
+                            <svg class="w-full h-full" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="120" height="120" rx="26" fill="#0F172A"/>
+                                <circle cx="60" cy="54" r="24" stroke="#334155" stroke-width="6" stroke-dasharray="7 5"/>
+                                <path d="M27 64L34 50C35.5 47 38.5 45 42 45H73C76.5 45 79.5 46.8 81.5 49.5L91 61C93.5 62.2 95 64.6 95 67.5V72C95 73.7 93.7 75 92 75H87C87 70.6 83.4 67 79 67C74.6 67 71 70.6 71 75H49C49 70.6 45.4 67 41 67C36.6 67 33 70.6 33 75H28C26.3 75 25 73.7 25 72V68C25 66.3 25.8 64.8 27 64Z" fill="#EA580C"/>
+                                <circle cx="41" cy="75" r="5.5" fill="#FFFFFF"/>
+                                <circle cx="79" cy="75" r="5.5" fill="#FFFFFF"/>
+                            </svg>
+                        </div>
                         <span class="text-xl font-extrabold text-white tracking-tight">BUY <span class="text-orange-500">CHOICE</span></span>
                     </div>
-                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                    <p class="text-sm text-slate-400 leading-relaxed">
                         Your trusted supplier for genuine automotive transmission fluids, engine lubricants, NSK wheel bearings, and spark plugs. Available in boxes and single pieces.
                     </p>
-                    <div class="flex flex-wrap gap-2">
-                        <button onclick="downloadLogoPNG()" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold px-3 py-2 rounded-lg border border-slate-700 transition cursor-pointer">
-                            <svg class="w-3.5 h-3.5 text-orange-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                            <span>Download Logo (PNG)</span>
-                        </button>
-                        <button onclick="downloadLogoSVG()" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold px-3 py-2 rounded-lg border border-slate-700 transition cursor-pointer">
-                            <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                            <span>Download Logo (SVG)</span>
-                        </button>
-                    </div>
                 </div>
 
                 <!-- Quick Categories -->
@@ -390,34 +362,6 @@
         </div>
     </aside>
 
-    <!-- Store Owner Settings Modal -->
-    <div id="settings-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-xs">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
-            <div class="flex items-center justify-between mb-4">
-                <h3 class="text-lg font-extrabold text-slate-900">WhatsApp &amp; Store Settings</h3>
-                <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg cursor-pointer">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-            <p class="text-sm text-slate-600 mb-4">
-                Enter the WhatsApp number where customer orders should be sent. Include the country code without the <strong>+</strong> sign (e.g., <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">254712345678</code>).
-            </p>
-            <div class="space-y-4">
-                <div>
-                    <label for="whatsapp-input" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Business WhatsApp Number</label>
-                    <input type="tel" id="whatsapp-input" placeholder="254712345678" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-base font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500">
-                </div>
-                <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs text-slate-600">
-                    <strong>Tip for Permanent Hosting:</strong> When hosting this file online (e.g. GitHub Pages, Netlify, or Vercel), also update <code class="text-orange-600">DEFAULT_WHATSAPP_NUMBER</code> inside the HTML code so every visitor automatically gets your number.
-                </div>
-                <div class="flex justify-end gap-2 pt-2">
-                    <button onclick="closeSettingsModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">Cancel</button>
-                    <button onclick="saveWhatsAppSettings()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-orange-600 hover:bg-orange-500 text-white shadow-sm cursor-pointer">Save Number</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- Toast Notification -->
     <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
         <div class="bg-slate-900 text-white text-sm font-semibold px-5 py-3 rounded-xl shadow-xl flex items-center gap-2.5 border border-slate-700">
@@ -426,72 +370,64 @@
         </div>
     </div>
 
-    <!-- Hidden File Input for Owner Photo Previewing -->
-    <input type="file" id="photo-upload-input" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
-
     <script>
         // =========================================================================
-        // 1. STORE CONFIGURATION (EDIT YOUR WHATSAPP NUMBER HERE)
+        // 1. STORE WHATSAPP NUMBER CONFIGURATION
         // =========================================================================
-        // Replace "254700000000" with your real WhatsApp number (Country code + number, no '+')
-        const DEFAULT_WHATSAPP_NUMBER = "254754092382";
-
-        let activeWhatsAppNumber = localStorage.getItem('buyChoiceWhatsApp') || DEFAULT_WHATSAPP_NUMBER;
+        // Replace with your real WhatsApp number (country code + number, no '+' or spaces)
+        const WHATSAPP_NUMBER = "254700000000";
 
         // =========================================================================
         // 2. COMPLETE INVENTORY DATA (BUY CHOICE)
         // =========================================================================
-        // GitHub Pages Image Setup:
-        // - If you upload `oils-banner.jpg`, `bearings-banner.jpg`, and `plugs-banner.jpg`
-        //   into the same GitHub folder as `index.html`, they will automatically appear
-        //   on every product card in that category!
-        // - Color-coded local oil files supported:
-        //   ./oil-red.jpg, ./oil-green.jpg, ./oil-blue.jpg, ./oil-gold.jpg
+        // Local image paths (place matching .jpeg files in the same folder as index.html):
+        // ./oil-red.jpeg, ./oil-green.jpeg, ./oil-blue.jpeg, ./oil-gold.jpeg
+        // ./bearings-banner.jpeg, ./plugs-banner.jpeg
         const CATEGORY_BANNERS = {
-            "4L": "./oils-banner.jpg",
-            "1L": "./oils-banner.jpg",
-            "NSK": "./bearings-banner.jpg",
-            "PLUGS": "./plugs-banner.jpg"
+            "4L": "./oil-red.jpeg",
+            "1L": "./oil-red.jpeg",
+            "NSK": "./bearings-banner.jpeg",
+            "PLUGS": "./plugs-banner.jpeg"
         };
 
         const PRODUCTS = [
             // --- CATEGORY 1: ENGINE OILS - 4 LITRES (4LTRS) ---
-            { id: "oil-4l-1", name: "TIV RED (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "30 Boxes", unitType: "Box / Pc", imageUrl: "./oil-red.jpg", colorCode: "red" },
-            { id: "oil-4l-2", name: "GREEN (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "5 Boxes", unitType: "Box / Pc", imageUrl: "./oil-green.jpg", colorCode: "green" },
-            { id: "oil-4l-3", name: "TC (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "15 Boxes", unitType: "Box / Pc", imageUrl: "./oil-blue.jpg", colorCode: "blue" },
-            { id: "oil-4l-4", name: "NS2 (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "15 Boxes", unitType: "Box / Pc", imageUrl: "./oil-blue.jpg", colorCode: "blue" },
-            { id: "oil-4l-5", name: "WS (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "5 Boxes", unitType: "Box / Pc", imageUrl: "./oil-gold.jpg", colorCode: "gold" },
-            { id: "oil-4l-6", name: "HMMF (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "2 Boxes, 1 Pc", unitType: "Box / Pc", imageUrl: "./oil-gold.jpg", colorCode: "gold" },
-            { id: "oil-4l-7", name: "GREEN 2 (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "3 Pcs", unitType: "Pc", imageUrl: "./oil-green.jpg", colorCode: "green" },
-            { id: "oil-4l-8", name: "SUBARU ATF (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "2 Boxes, 3 Pcs", unitType: "Box / Pc", imageUrl: "./oil-red.jpg", colorCode: "red" },
-            { id: "oil-4l-9", name: "SUBARU CVT (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "3 Boxes, 3 Pcs", unitType: "Box / Pc", imageUrl: "./oil-blue.jpg", colorCode: "blue" },
-            { id: "oil-4l-10", name: "HCF-2 (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "1 Box, 4 Pcs", unitType: "Box / Pc", imageUrl: "./oil-gold.jpg", colorCode: "gold" },
-            { id: "oil-4l-11", name: "J1 (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "3 Boxes", unitType: "Box / Pc", imageUrl: "./oil-green.jpg", colorCode: "green" },
-            { id: "oil-4l-12", name: "DW 1 (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "3 Boxes", unitType: "Box / Pc", imageUrl: "./oil-red.jpg", colorCode: "red" },
-            { id: "oil-4l-13", name: "FE (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "5 Boxes", unitType: "Box / Pc", imageUrl: "./oil-green.jpg", colorCode: "green" },
-            { id: "oil-4l-14", name: "SP3 (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "3 Boxes", unitType: "Box / Pc", imageUrl: "./oil-red.jpg", colorCode: "red" },
-            { id: "oil-4l-15", name: "MATIC J (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "3 Boxes", unitType: "Box / Pc", imageUrl: "./oil-red.jpg", colorCode: "red" },
-            { id: "oil-4l-16", name: "LEXUS (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "3 Boxes", unitType: "Box / Pc", imageUrl: "./oil-gold.jpg", colorCode: "gold" },
-            { id: "oil-4l-17", name: "MAZDA MV (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "5 Boxes", unitType: "Box / Pc", imageUrl: "./oil-red.jpg", colorCode: "red" },
+            { id: "oil-4l-1", name: "TIV RED (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "30 Boxes", unitType: "Box / Pc", imageUrl: "./oil-red.jpeg", colorCode: "red" },
+            { id: "oil-4l-2", name: "GREEN (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "5 Boxes", unitType: "Box / Pc", imageUrl: "./oil-green.jpeg", colorCode: "green" },
+            { id: "oil-4l-3", name: "TC (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "15 Boxes", unitType: "Box / Pc", imageUrl: "./oil-blue.jpeg", colorCode: "blue" },
+            { id: "oil-4l-4", name: "NS2 (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "15 Boxes", unitType: "Box / Pc", imageUrl: "./oil-blue.jpeg", colorCode: "blue" },
+            { id: "oil-4l-5", name: "WS (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "5 Boxes", unitType: "Box / Pc", imageUrl: "./oil-gold.jpeg", colorCode: "gold" },
+            { id: "oil-4l-6", name: "HMMF (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "2 Boxes, 1 Pc", unitType: "Box / Pc", imageUrl: "./oil-gold.jpeg", colorCode: "gold" },
+            { id: "oil-4l-7", name: "GREEN 2 (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "3 Pcs", unitType: "Pc", imageUrl: "./oil-green.jpeg", colorCode: "green" },
+            { id: "oil-4l-8", name: "SUBARU ATF (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "2 Boxes, 3 Pcs", unitType: "Box / Pc", imageUrl: "./oil-red.jpeg", colorCode: "red" },
+            { id: "oil-4l-9", name: "SUBARU CVT (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "3 Boxes, 3 Pcs", unitType: "Box / Pc", imageUrl: "./oil-blue.jpeg", colorCode: "blue" },
+            { id: "oil-4l-10", name: "HCF-2 (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "1 Box, 4 Pcs", unitType: "Box / Pc", imageUrl: "./oil-gold.jpeg", colorCode: "gold" },
+            { id: "oil-4l-11", name: "J1 (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "3 Boxes", unitType: "Box / Pc", imageUrl: "./oil-green.jpeg", colorCode: "green" },
+            { id: "oil-4l-12", name: "DW 1 (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "3 Boxes", unitType: "Box / Pc", imageUrl: "./oil-red.jpeg", colorCode: "red" },
+            { id: "oil-4l-13", name: "FE (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "5 Boxes", unitType: "Box / Pc", imageUrl: "./oil-green.jpeg", colorCode: "green" },
+            { id: "oil-4l-14", name: "SP3 (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "3 Boxes", unitType: "Box / Pc", imageUrl: "./oil-red.jpeg", colorCode: "red" },
+            { id: "oil-4l-15", name: "MATIC J (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "3 Boxes", unitType: "Box / Pc", imageUrl: "./oil-red.jpeg", colorCode: "red" },
+            { id: "oil-4l-16", name: "LEXUS (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "3 Boxes", unitType: "Box / Pc", imageUrl: "./oil-gold.jpeg", colorCode: "gold" },
+            { id: "oil-4l-17", name: "MAZDA MV (4L)", category: "4L", categoryLabel: "Engine Oils (4 Litres)", stock: "5 Boxes", unitType: "Box / Pc", imageUrl: "./oil-red.jpeg", colorCode: "red" },
 
             // --- CATEGORY 2: ENGINE OILS - 1 LITRE (ONE LTRS) ---
-            { id: "oil-1l-1", name: "TIV (1L)", category: "1L", categoryLabel: "Engine Oils (1 Litre)", stock: "2 Boxes, 9 Pcs", unitType: "Box / Pc", imageUrl: "./oil-red.jpg", colorCode: "red" },
-            { id: "oil-1l-2", name: "TC (1L)", category: "1L", categoryLabel: "Engine Oils (1 Litre)", stock: "1 Box, 10 Pcs", unitType: "Box / Pc", imageUrl: "./oil-blue.jpg", colorCode: "blue" },
-            { id: "oil-1l-3", name: "LEXUS (1L)", category: "1L", categoryLabel: "Engine Oils (1 Litre)", stock: "1 Box, 15 Pcs", unitType: "Box / Pc", imageUrl: "./oil-gold.jpg", colorCode: "gold" },
-            { id: "oil-1l-4", name: "NS3 (1L)", category: "1L", categoryLabel: "Engine Oils (1 Litre)", stock: "1 Box, 12 Pcs", unitType: "Box / Pc", imageUrl: "./oil-blue.jpg", colorCode: "blue" },
+            { id: "oil-1l-1", name: "TIV (1L)", category: "1L", categoryLabel: "Engine Oils (1 Litre)", stock: "2 Boxes, 9 Pcs", unitType: "Box / Pc", imageUrl: "./oil-red.jpeg", colorCode: "red" },
+            { id: "oil-1l-2", name: "TC (1L)", category: "1L", categoryLabel: "Engine Oils (1 Litre)", stock: "1 Box, 10 Pcs", unitType: "Box / Pc", imageUrl: "./oil-blue.jpeg", colorCode: "blue" },
+            { id: "oil-1l-3", name: "LEXUS (1L)", category: "1L", categoryLabel: "Engine Oils (1 Litre)", stock: "1 Box, 15 Pcs", unitType: "Box / Pc", imageUrl: "./oil-gold.jpeg", colorCode: "gold" },
+            { id: "oil-1l-4", name: "NS3 (1L)", category: "1L", categoryLabel: "Engine Oils (1 Litre)", stock: "1 Box, 12 Pcs", unitType: "Box / Pc", imageUrl: "./oil-blue.jpeg", colorCode: "blue" },
 
             // --- CATEGORY 3: NSK BEARINGS ---
-            { id: "nsk-1", name: "38BWD22 (Probox)", subtitle: "NSK Wheel Bearing - Toyota Probox", category: "NSK", categoryLabel: "NSK Bearings", stock: "39 Pcs", unitType: "Pc", imageUrl: "./bearings-banner.jpg", colorCode: "silver" },
-            { id: "nsk-2", name: "40BWD12 (NZE)", subtitle: "NSK Wheel Bearing - Toyota NZE", category: "NSK", categoryLabel: "NSK Bearings", stock: "3 Boxes, 14 Pcs", unitType: "Box / Pc", imageUrl: "./bearings-banner.jpg", colorCode: "silver" },
-            { id: "nsk-3", name: "38BWD01 (AE80 / Nyoka)", subtitle: "NSK Wheel Bearing - Toyota AE80 / Nyoka", category: "NSK", categoryLabel: "NSK Bearings", stock: "1 Box, 40 Pcs", unitType: "Box / Pc", imageUrl: "./bearings-banner.jpg", colorCode: "silver" },
-            { id: "nsk-4", name: "40BWD17 (Vitz with Magnet)", subtitle: "NSK ABS Wheel Bearing - Toyota Vitz", category: "NSK", categoryLabel: "NSK Bearings", stock: "1 Box, 36 Pcs", unitType: "Box / Pc", imageUrl: "./bearings-banner.jpg", colorCode: "silver" },
-            { id: "nsk-5", name: "43BWD06 (Noah / Voxy)", subtitle: "NSK Wheel Bearing - Toyota Noah / Voxy", category: "NSK", categoryLabel: "NSK Bearings", stock: "2 Boxes, 32 Pcs", unitType: "Box / Pc", imageUrl: "./bearings-banner.jpg", colorCode: "silver" },
-            { id: "nsk-6", name: "38BWD12 (AE 100)", subtitle: "NSK Wheel Bearing - Toyota AE 100", category: "NSK", categoryLabel: "NSK Bearings", stock: "1 Box, 12 Pcs", unitType: "Box / Pc", imageUrl: "./bearings-banner.jpg", colorCode: "silver" },
+            { id: "nsk-1", name: "38BWD22 (Probox)", subtitle: "NSK Wheel Bearing - Toyota Probox", category: "NSK", categoryLabel: "NSK Bearings", stock: "39 Pcs", unitType: "Pc", imageUrl: "./bearings-banner.jpeg", colorCode: "silver" },
+            { id: "nsk-2", name: "40BWD12 (NZE)", subtitle: "NSK Wheel Bearing - Toyota NZE", category: "NSK", categoryLabel: "NSK Bearings", stock: "3 Boxes, 14 Pcs", unitType: "Box / Pc", imageUrl: "./bearings-banner.jpeg", colorCode: "silver" },
+            { id: "nsk-3", name: "38BWD01 (AE80 / Nyoka)", subtitle: "NSK Wheel Bearing - Toyota AE80 / Nyoka", category: "NSK", categoryLabel: "NSK Bearings", stock: "1 Box, 40 Pcs", unitType: "Box / Pc", imageUrl: "./bearings-banner.jpeg", colorCode: "silver" },
+            { id: "nsk-4", name: "40BWD17 (Vitz with Magnet)", subtitle: "NSK ABS Wheel Bearing - Toyota Vitz", category: "NSK", categoryLabel: "NSK Bearings", stock: "1 Box, 36 Pcs", unitType: "Box / Pc", imageUrl: "./bearings-banner.jpeg", colorCode: "silver" },
+            { id: "nsk-5", name: "43BWD06 (Noah / Voxy)", subtitle: "NSK Wheel Bearing - Toyota Noah / Voxy", category: "NSK", categoryLabel: "NSK Bearings", stock: "2 Boxes, 32 Pcs", unitType: "Box / Pc", imageUrl: "./bearings-banner.jpeg", colorCode: "silver" },
+            { id: "nsk-6", name: "38BWD12 (AE 100)", subtitle: "NSK Wheel Bearing - Toyota AE 100", category: "NSK", categoryLabel: "NSK Bearings", stock: "1 Box, 12 Pcs", unitType: "Box / Pc", imageUrl: "./bearings-banner.jpeg", colorCode: "silver" },
 
             // --- CATEGORY 4: SPARK PLUGS ---
-            { id: "plug-1", name: "K16RU11 (01164)", subtitle: "Standard Spark Plug - Part #01164", category: "PLUGS", categoryLabel: "Spark Plugs", stock: "10 Pkts", unitType: "Pkt", imageUrl: "./plugs-banner.jpg", colorCode: "blue" },
-            { id: "plug-2", name: "K16TR11 (01192)", subtitle: "Twin-Tip Spark Plug - Part #01192", category: "PLUGS", categoryLabel: "Spark Plugs", stock: "10 Pkts", unitType: "Pkt", imageUrl: "./plugs-banner.jpg", colorCode: "blue" },
-            { id: "plug-3", name: "SK20R11 (01210)", subtitle: "Iridium Spark Plug - Part #01210", category: "PLUGS", categoryLabel: "Spark Plugs", stock: "2 Pkts", unitType: "Pkt", imageUrl: "./plugs-banner.jpg", colorCode: "blue" }
+            { id: "plug-1", name: "K16RU11 (01164)", subtitle: "Standard Spark Plug - Part #01164", category: "PLUGS", categoryLabel: "Spark Plugs", stock: "10 Pkts", unitType: "Pkt", imageUrl: "./plugs-banner.jpeg", colorCode: "blue" },
+            { id: "plug-2", name: "K16TR11 (01192)", subtitle: "Twin-Tip Spark Plug - Part #01192", category: "PLUGS", categoryLabel: "Spark Plugs", stock: "10 Pkts", unitType: "Pkt", imageUrl: "./plugs-banner.jpeg", colorCode: "blue" },
+            { id: "plug-3", name: "SK20R11 (01210)", subtitle: "Iridium Spark Plug - Part #01210", category: "PLUGS", categoryLabel: "Spark Plugs", stock: "2 Pkts", unitType: "Pkt", imageUrl: "./plugs-banner.jpeg", colorCode: "blue" }
         ];
 
         // =========================================================================
@@ -500,9 +436,7 @@
         let currentCategory = "all";
         let searchQuery = "";
         let quantities = {}; // Tracks selected quantity per product ID
-        let uploadedPhotos = {}; // Tracks owner preview photos in session
         let cart = JSON.parse(localStorage.getItem('buyChoiceCart') || "[]");
-        let pendingPhotoProductId = null;
 
         // Initialize default quantities to 1
         PRODUCTS.forEach(p => {
@@ -599,27 +533,20 @@
             emptyState.classList.add('hidden');
             grid.innerHTML = filtered.map(product => {
                 const qty = quantities[product.id] || 1;
-                const activeImage = uploadedPhotos[product.id] || product.imageUrl || CATEGORY_BANNERS[product.category];
-                const isCustomPhoto = Boolean(uploadedPhotos[product.id] || product.imageUrl);
+                const activeImage = product.imageUrl || CATEGORY_BANNERS[product.category];
                 const isLowStock = product.stock.includes("2 Pkts") || product.stock.includes("3 Pcs");
 
                 return `
                 <article class="bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-lg hover:border-slate-300 transition-all duration-200 flex flex-col overflow-hidden group">
                     <!-- Product Image / Graphic Area -->
                     <div class="relative h-44 bg-gradient-to-b from-slate-100 to-slate-50 border-b border-slate-100 flex items-center justify-center overflow-hidden">
-                        <img src="${activeImage}" alt="${product.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full ${isCustomPhoto ? 'object-contain p-3' : 'object-cover'} group-hover:scale-105 transition-transform duration-300">
-                        <div class="hidden w-full h-full items-center justify-center p-4">${getCategoryIllustration(product.category)}</div>
+                        <img src="${activeImage}" alt="${product.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="hidden w-full h-full items-center justify-center p-4">${getCategoryIllustration(product.category, product.colorCode)}</div>
 
                         <!-- Category Tag -->
                         <span class="absolute top-3 left-3 bg-white/95 backdrop-blur-xs text-slate-700 text-[11px] font-bold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
                             ${product.categoryLabel}
                         </span>
-
-                        <!-- Owner Photo Preview Upload Trigger -->
-                        <button onclick="triggerPhotoUpload('${product.id}')" class="absolute bottom-2.5 right-2.5 bg-white/90 hover:bg-slate-900 text-slate-600 hover:text-white text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs flex items-center gap-1 opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition cursor-pointer" title="Preview your own product photo">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                            <span>${isCustomPhoto ? 'Change Photo' : 'Add Photo'}</span>
-                        </button>
                     </div>
 
                     <!-- Product Details -->
@@ -708,7 +635,7 @@
         // 6. WHATSAPP DIRECT ORDERING LOGIC
         // =========================================================================
         function buildWhatsAppUrl(message) {
-            const cleanPhone = activeWhatsAppNumber.replace(/\D/g, '');
+            const cleanPhone = WHATSAPP_NUMBER.replace(/\D/g, '');
             return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
         }
 
@@ -866,101 +793,8 @@ Please confirm price and availability.`;
         }
 
         // =========================================================================
-        // 8. PHOTO PREVIEW & STORE SETTINGS MODAL
+        // 8. TOAST & INITIALIZATION
         // =========================================================================
-        function triggerPhotoUpload(productId) {
-            pendingPhotoProductId = productId;
-            document.getElementById('photo-upload-input').click();
-        }
-
-        function handlePhotoUpload(event) {
-            const file = event.target.files[0];
-            if (!file || !pendingPhotoProductId) return;
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                uploadedPhotos[pendingPhotoProductId] = e.target.result;
-                renderProducts();
-                showToast("Product photo preview updated!");
-            };
-            reader.readAsDataURL(file);
-            event.target.value = "";
-        }
-
-        function openSettingsModal() {
-            document.getElementById('whatsapp-input').value = activeWhatsAppNumber;
-            document.getElementById('settings-modal').classList.remove('hidden');
-        }
-
-        function closeSettingsModal() {
-            document.getElementById('settings-modal').classList.add('hidden');
-        }
-
-        function saveWhatsAppSettings() {
-            const raw = document.getElementById('whatsapp-input').value.trim().replace(/\D/g, '');
-            if (raw.length < 9) {
-                showToast("Please enter a valid phone number with country code.");
-                return;
-            }
-            activeWhatsAppNumber = raw;
-            localStorage.setItem('buyChoiceWhatsApp', raw);
-            document.getElementById('banner-phone-display').textContent = raw;
-            closeSettingsModal();
-            showToast(`WhatsApp number updated to ${raw}`);
-        }
-
-        // =========================================================================
-        // 8B. ONE-CLICK LOGO DOWNLOADERS (PNG & SVG FOR GITHUB / WHATSAPP PROFILE)
-        // =========================================================================
-        function downloadLogoSVG() {
-            const svgEl = document.getElementById('brand-logo-svg');
-            if (!svgEl) return;
-            const serializer = new XMLSerializer();
-            const svgStr = serializer.serializeToString(svgEl);
-            const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'buy-choice-logo.svg';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast("Downloaded buy-choice-logo.svg!");
-        }
-
-        function downloadLogoPNG() {
-            const svgEl = document.getElementById('brand-logo-svg');
-            if (!svgEl) return;
-            const serializer = new XMLSerializer();
-            const svgStr = serializer.serializeToString(svgEl);
-            const img = new Image();
-            const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
-            const url = URL.createObjectURL(svgBlob);
-
-            img.onload = function() {
-                const canvas = document.createElement('canvas');
-                canvas.width = 512;
-                canvas.height = 512;
-                const ctx = canvas.getContext('2d');
-                ctx.drawImage(img, 0, 0, 512, 512);
-                URL.revokeObjectURL(url);
-
-                canvas.toBlob(function(pngBlob) {
-                    const pngUrl = URL.createObjectURL(pngBlob);
-                    const a = document.createElement('a');
-                    a.href = pngUrl;
-                    a.download = 'buy-choice-logo.png';
-                    document.body.appendChild(a);
-                    a.click();
-                    document.body.removeChild(a);
-                    URL.revokeObjectURL(pngUrl);
-                    showToast("Downloaded high-res buy-choice-logo.png!");
-                }, 'image/png');
-            };
-            img.src = url;
-        }
-
         let toastTimeout;
         function showToast(msg) {
             const toast = document.getElementById('toast');
@@ -972,12 +806,8 @@ Please confirm price and availability.`;
             }, 2800);
         }
 
-        // =========================================================================
-        // 9. INITIALIZE APP ON LOAD
-        // =========================================================================
         window.addEventListener('DOMContentLoaded', () => {
             document.getElementById('current-year').textContent = new Date().getFullYear();
-            document.getElementById('banner-phone-display').textContent = activeWhatsAppNumber;
             renderProducts();
             updateCartUI();
         });
