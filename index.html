@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy Choice | Auto Parts &amp; Lubricants</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0B1315',
+                            slate: '#111D21',
+                            charcoal: '#17252A',
+                            accent: '#14919B',
+                            accentHover: '#0F766E',
+                            gold: '#2EC4B6',
+                            silver: '#CBD5E1',
+                            whatsapp: '#25D366',
+                            whatsappDark: '#1EBE5D',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar & metallic teal/petrol theme matching BuyChoice BC logo */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B1315;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #23424A;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #14919B;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Studio showcase backdrop with subtle teal/silver specular sheen */
+        .studio-photo-stage {
+            background:
+                radial-gradient(circle at 50% 42%, rgba(46, 196, 182, 0.16), rgba(15, 23, 42, 0.03) 68%),
+                linear-gradient(180deg, #F8FAFC 0%, #E2E8F0 100%);
+        }
+        /* Clean isolated logo frame that crops out any outer checkerboard border */
+        .bc-logo-frame img {
+            transform: scale(1.22);
+            transform-origin: center;
+        }
+    </style>
+</head>
+<body class="bg-[#0B1315] text-slate-100 font-sans antialiased selection:bg-teal-400 selection:text-slate-950 flex flex-col min-h-screen overflow-x-hidden">
+
+    <!-- ===================================================================== -->
+    <!-- STORE WHATSAPP & NO-REWRITE CATALOG CONFIGURATION:                    -->
+    <!-- Edit DEFAULT_WHATSAPP_NUMBER or add items in DEFAULT_PRODUCTS below.  -->
+    <!-- You can also load external JSON / published Google Sheets CSV or add   -->
+    <!-- products via the Quick Add Product modal without touching HTML.        -->
+    <!-- ===================================================================== -->
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 bg-[#0B1315]/95 backdrop-blur-md text-white shadow-lg border-b border-teal-500/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+            <!-- Buy Choice Metallic Teal BC Logo -->
+            <a href="#" class="flex items-center gap-3 group shrink-0">
+                <div class="bc-logo-frame w-12 h-11 sm:w-14 sm:h-12 rounded-xl overflow-hidden shadow-md group-hover:scale-105 transition-transform bg-[#111D21] border border-teal-400/45 flex items-center justify-center">
+                    <img
+                        src="./buy-choice-logo.jpeg"
+                        data-alt-srcs="./buy-choice-logo.jpg,./logo.jpeg,./logo.jpg"
+                        alt="BuyChoice Logo"
+                        onerror="handleImageFallback(this)"
+                        class="w-full h-full object-contain"
+                    >
+                    <svg class="hidden w-full h-full" viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="bcTealGrad" x1="20" y1="12" x2="115" y2="95" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#2EC4B6"/>
+                                <stop offset="50%" stop-color="#14919B"/>
+                                <stop offset="100%" stop-color="#0F4C5C"/>
+                            </linearGradient>
+                            <linearGradient id="bcSilverGrad" x1="25" y1="10" x2="110" y2="90" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#F8FAFC"/>
+                                <stop offset="55%" stop-color="#CBD5E1"/>
+                                <stop offset="100%" stop-color="#64748B"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="140" height="120" rx="22" fill="#0B1315"/>
+                        <path d="M36 22H64C75 22 82 28 82 37C82 44 77 49 71 51C78 53 84 59 84 68C84 79 76 86 63 86H36V22Z" stroke="url(#bcSilverGrad)" stroke-width="5" fill="url(#bcTealGrad)" fill-opacity="0.35"/>
+                        <path d="M98 24C81 24 68 37 68 54C68 71 81 84 98 84C106 84 113 81 118 76L108 67C105 70 102 71 98 71C89 71 82 64 82 54C82 44 89 37 98 37C102 37 106 39 109 42L119 32C114 27 106 24 98 24Z" stroke="url(#bcSilverGrad)" stroke-width="5" fill="url(#bcTealGrad)" fill-opacity="0.35"/>
+                        <path d="M44 74L104 36" stroke="#2EC4B6" stroke-width="6" stroke-linecap="round"/>
+                        <polygon points="113,30 96,32 105,45" fill="#2EC4B6"/>
+                        <text x="70" y="106" text-anchor="middle" fill="#E2E8F0" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="14" letter-spacing="0.4">BuyChoice</text>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-white block leading-none">Buy<span class="text-teal-400">Choice</span></span>
+                    <span class="text-[11px] sm:text-xs text-slate-300 font-medium tracking-wider uppercase">Auto Parts &amp; Lubricants</span>
+                </div>
+            </a>
+
+            <!-- Desktop Quick Search -->
+            <div class="hidden md:flex flex-1 max-w-md mx-4">
+                <div class="relative w-full">
+                    <input
+                        type="text"
+                        id="header-search"
+                        oninput="syncSearch(this.value)"
+                        placeholder="Search oils, NSK bearings, plugs (e.g. TIV, Probox)..."
+                        class="w-full bg-[#111D21] text-white placeholder-slate-400 text-sm rounded-xl pl-10 pr-4 py-2.5 border border-teal-500/25 focus:outline-none focus:border-teal-400 focus:ring-1 focus:ring-teal-400 transition"
+                    >
+                    <svg class="w-4 h-4 text-teal-400/85 absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Catalog Manager + Order List Drawer Buttons -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button
+                    type="button"
+                    onclick="toggleCatalogModal(true)"
+                    class="flex items-center gap-1.5 bg-[#111D21] hover:bg-[#192A30] text-slate-100 border border-slate-400/35 hover:border-teal-400/60 font-semibold px-3 sm:px-3.5 py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer"
+                    title="Add products or load catalog without editing HTML"
+                >
+                    <svg class="w-4 h-4 text-teal-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                    </svg>
+                    <span class="hidden sm:inline">Add / Catalog</span>
+                </button>
+
+                <button
+                    type="button"
+                    onclick="toggleCartDrawer(true)"
+                    class="relative flex items-center gap-2 bg-gradient-to-r from-[#14919B] to-[#2EC4B6] hover:brightness-110 text-slate-950 font-extrabold px-3.5 sm:px-4 py-2.5 rounded-xl shadow-md transition cursor-pointer"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+                    </svg>
+                    <span class="hidden sm:inline text-sm">Order List</span>
+                    <span id="cart-badge" class="bg-[#0B1315] text-teal-300 text-xs font-black px-2 py-0.5 rounded-full shadow-xs">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-br from-[#0B1315] via-[#111D21] to-[#172C32] text-white overflow-hidden border-b border-teal-500/20">
+        <!-- Subtle metallic grid & teal/silver emblem glow -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#2EC4B6 1px, transparent 1px); background-size: 26px 26px;"></div>
+        <div class="absolute -right-24 -top-24 w-96 h-96 bg-teal-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-24 -bottom-24 w-80 h-80 bg-cyan-400/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-8">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-teal-500/15 border border-teal-400/35 text-teal-300 text-xs sm:text-sm font-semibold mb-5">
+                        <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+                        Genuine Auto Fluids, NSK Bearings &amp; Spark Plugs • Prices in KSh
+                    </div>
+
+                    <!-- Search Bar & Direct WhatsApp CTA -->
+                    <div class="flex flex-col sm:flex-row gap-3 max-w-2xl">
+                        <div class="relative flex-1">
+                            <input
+                                type="text"
+                                id="hero-search"
+                                oninput="syncSearch(this.value)"
+                                placeholder="Find part number or oil (e.g. T-IV, NS-2, HMMF, K16R-U11)..."
+                                class="w-full bg-[#111D21] text-white placeholder-slate-400 text-sm sm:text-base rounded-xl pl-11 pr-4 py-3.5 border border-slate-600/80 shadow-lg focus:outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-400/35"
+                            >
+                            <svg class="w-5 h-5 text-teal-400 absolute left-3.5 top-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                        </div>
+                        <button
+                            type="button"
+                            onclick="openDirectChat()"
+                            class="inline-flex items-center justify-center gap-2.5 bg-brand-whatsapp hover:bg-brand-whatsappDark text-slate-950 font-extrabold px-6 py-3.5 rounded-xl shadow-lg shadow-emerald-950/30 transition transform active:scale-95 cursor-pointer shrink-0"
+                        >
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                            </svg>
+                            <span>Chat on WhatsApp</span>
+                        </button>
+                    </div>
+
+                    <!-- Trust Highlights -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 mt-7 pt-5 border-t border-teal-500/15 max-w-lg text-xs sm:text-sm text-slate-300">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-teal-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span>100% Genuine Stock</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-teal-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                            </svg>
+                            <span>Box &amp; Piece Orders</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-teal-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                            <span>Fast Dispatch</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Emblem Showcase Card -->
+                <div class="hidden lg:flex lg:col-span-4 justify-end">
+                    <div class="w-full max-w-xs rounded-2xl bg-[#111D21]/90 border border-teal-400/30 p-5 shadow-2xl flex flex-col items-center text-center">
+                        <div class="bc-logo-frame w-48 h-28 rounded-xl overflow-hidden bg-[#0B1315] border border-slate-400/25 flex items-center justify-center mb-3">
+                            <img
+                                src="./buy-choice-logo.jpeg"
+                                data-alt-srcs="./buy-choice-logo.jpg,./logo.jpeg,./logo.jpg"
+                                alt="BuyChoice Emblem"
+                                onerror="handleImageFallback(this)"
+                                class="w-full h-full object-contain"
+                            >
+                            <div class="hidden w-full h-full items-center justify-center">
+                                <span class="text-lg font-black tracking-wide text-teal-300">BuyChoice</span>
+                            </div>
+                        </div>
+                        <p class="text-xs font-bold uppercase tracking-wider text-teal-300">Precision Ignition &amp; Driveline</p>
+                        <p class="text-xs text-slate-400 mt-1">Oils &amp; Iridium Plugs KSh 2,000 • Bearings KSh 700 • Standard Plugs KSh 1,300</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Category Highlight Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8 pt-6 border-t border-teal-500/15">
+                <!-- Card 1: Engine & ATF Oils -->
+                <div onclick="setCategory('4L'); scrollToCatalog()" class="group relative h-36 rounded-2xl overflow-hidden border border-teal-400/35 bg-[#111D21] cursor-pointer shadow-xl">
+                    <img
+                        src="./WhatsApp Image 2026-11-30 at 13.08.14 (2).jpeg"
+                        data-alt-srcs="./oil-red.jpg,./oil-red.jpeg"
+                        alt="Engine and ATF Oils"
+                        onerror="handleImageFallback(this)"
+                        class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-300"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0B1315]/95 via-[#0B1315]/65 to-[#0B1315]/35"></div>
+                    <div class="relative z-10 p-5 h-full flex flex-col justify-between">
+                        <span class="inline-block w-fit text-[11px] font-extrabold uppercase tracking-wider bg-teal-400 text-slate-950 px-3 py-1 rounded-full shadow-md">KSh 2,000 • 21 VARIETIES</span>
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-black tracking-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] group-hover:text-teal-300 transition">Engine &amp; ATF Oils (4L &amp; 1L)</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: NSK Wheel Bearings -->
+                <div onclick="setCategory('NSK'); scrollToCatalog()" class="group relative h-36 rounded-2xl overflow-hidden border border-teal-400/30 bg-[#111D21] cursor-pointer shadow-xl">
+                    <img
+                        src="./nsk-bearings.jpg"
+                        data-alt-srcs="./bearings-banner.jpg,./nsk-bearings.jpeg,./bearings-banner.jpeg"
+                        alt="NSK Wheel Bearings"
+                        onerror="handleImageFallback(this)"
+                        class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-300"
+                    >
+                    <div class="hidden w-full h-full items-center justify-center p-4 bg-[#111D21]">
+                        <span class="text-sm font-black uppercase tracking-wider text-white">NSK Wheel Bearings</span>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0B1315]/95 via-[#0B1315]/65 to-[#0B1315]/35"></div>
+                    <div class="relative z-10 p-5 h-full flex flex-col justify-between">
+                        <span class="inline-block w-fit text-[11px] font-extrabold uppercase tracking-wider bg-slate-200 text-slate-950 px-3 py-1 rounded-full shadow-md">KSh 700 EACH</span>
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-black tracking-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] group-hover:text-teal-300 transition">NSK Wheel Bearings</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Spark Plugs -->
+                <div onclick="setCategory('PLUGS'); scrollToCatalog()" class="group relative h-36 rounded-2xl overflow-hidden border border-teal-400/30 bg-[#111D21] cursor-pointer shadow-xl">
+                    <img
+                        src="./iridium spug plug.jpeg"
+                        data-alt-srcs="./normal spug plug.jpeg,./spark-plugs.jpg,./plugs-banner.jpg"
+                        alt="Spark Plugs"
+                        onerror="handleImageFallback(this)"
+                        class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-300"
+                    >
+                    <div class="hidden w-full h-full items-center justify-center p-4 bg-[#111D21]">
+                        <span class="text-sm font-black uppercase tracking-wider text-white">Spark Plugs</span>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0B1315]/95 via-[#0B1315]/65 to-[#0B1315]/35"></div>
+                    <div class="relative z-10 p-5 h-full flex flex-col justify-between">
+                        <span class="inline-block w-fit text-[11px] font-extrabold uppercase tracking-wider bg-teal-400 text-slate-950 px-3 py-1 rounded-full shadow-md">IRIDIUM KSh 2,000 • NORMAL KSh 1,300</span>
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-black tracking-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] group-hover:text-teal-300 transition">Spark Plugs</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Catalog Section -->
+    <main id="catalog" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+        <!-- Filter Tabs & Results Summary -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
+            <!-- Category Pills -->
+            <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 lg:pb-0">
+                <button type="button" onclick="setCategory('all')" data-cat="all" class="cat-btn active px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition cursor-pointer bg-teal-400 text-slate-950 shadow-sm">
+                    All Products (<span id="all-count">30</span>)
+                </button>
+                <button type="button" onclick="setCategory('4L')" data-cat="4L" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-[#111D21] text-slate-200 hover:bg-[#192A30] border border-teal-500/20">
+                    Engine Oils (4 Litres)
+                </button>
+                <button type="button" onclick="setCategory('1L')" data-cat="1L" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-[#111D21] text-slate-200 hover:bg-[#192A30] border border-teal-500/20">
+                    Engine Oils (1 Litre)
+                </button>
+                <button type="button" onclick="setCategory('NSK')" data-cat="NSK" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-[#111D21] text-slate-200 hover:bg-[#192A30] border border-teal-500/20">
+                    NSK Bearings
+                </button>
+                <button type="button" onclick="setCategory('PLUGS')" data-cat="PLUGS" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-[#111D21] text-slate-200 hover:bg-[#192A30] border border-teal-500/20">
+                    Spark Plugs
+                </button>
+            </div>
+
+            <!-- Item Counter & Reset -->
+            <div class="flex items-center justify-between sm:justify-end gap-3 text-sm text-slate-400">
+                <span id="results-count" class="font-medium">Showing 30 items</span>
+                <button id="clear-filters-btn" type="button" onclick="resetFilters()" class="hidden text-teal-400 hover:text-teal-300 font-semibold underline cursor-pointer">
+                    Clear search
+                </button>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Product cards injected dynamically via JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden text-center py-16 px-4 bg-[#111D21] rounded-2xl border border-teal-500/20 shadow-sm">
+            <div class="w-16 h-16 bg-[#18282E] text-teal-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">No matching parts found</h3>
+            <p class="text-slate-400 text-sm mb-5 max-w-md mx-auto">We couldn't find any item matching your search. Try another part code or message us directly on WhatsApp.</p>
+            <div class="flex flex-wrap justify-center gap-3">
+                <button type="button" onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-teal-400 text-slate-950 text-sm font-bold hover:bg-teal-300 transition cursor-pointer">
+                    Show All Products
+                </button>
+                <button type="button" onclick="openDirectChat()" class="px-5 py-2.5 rounded-xl bg-brand-whatsapp text-slate-950 text-sm font-bold hover:bg-brand-whatsappDark transition cursor-pointer">
+                    Ask on WhatsApp
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Clean Footer -->
+    <footer class="bg-[#070C0E] text-slate-300 border-t border-teal-500/25 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Brand Info -->
+                <div>
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="bc-logo-frame w-10 h-9 rounded-xl bg-[#111D21] border border-teal-400/40 flex items-center justify-center overflow-hidden">
+                            <img
+                                src="./buy-choice-logo.jpeg"
+                                data-alt-srcs="./buy-choice-logo.jpg,./logo.jpeg,./logo.jpg"
+                                alt="BuyChoice"
+                                onerror="handleImageFallback(this)"
+                                class="w-full h-full object-contain"
+                            >
+                            <span class="hidden text-xs font-black text-teal-400">BC</span>
+                        </div>
+                        <span class="text-xl font-extrabold text-white tracking-tight">Buy<span class="text-teal-400">Choice</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Your trusted supplier for genuine automotive transmission fluids, engine lubricants, NSK wheel bearings, and spark plugs. Available in boxes and single pieces.
+                    </p>
+                </div>
+
+                <!-- Product Categories -->
+                <div>
+                    <h4 class="text-teal-400 font-bold text-sm uppercase tracking-wider mb-3">Product Categories</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><button type="button" onclick="setCategory('4L'); scrollToCatalog()" class="hover:text-teal-300 transition cursor-pointer">Engine &amp; ATF Oils (4 Litres)</button></li>
+                        <li><button type="button" onclick="setCategory('1L'); scrollToCatalog()" class="hover:text-teal-300 transition cursor-pointer">Engine &amp; ATF Oils (1 Litre)</button></li>
+                        <li><button type="button" onclick="setCategory('NSK'); scrollToCatalog()" class="hover:text-teal-300 transition cursor-pointer">NSK Wheel Bearings</button></li>
+                        <li><button type="button" onclick="setCategory('PLUGS'); scrollToCatalog()" class="hover:text-teal-300 transition cursor-pointer">Spark Plugs</button></li>
+                    </ul>
+                </div>
+
+                <!-- Direct Orders & Inquiries -->
+                <div>
+                    <h4 class="text-teal-400 font-bold text-sm uppercase tracking-wider mb-3">Direct Orders &amp; Inquiries</h4>
+                    <p class="text-sm text-slate-400 mb-4">Need bulk pricing or help confirming compatibility for your vehicle model? Chat directly with our sales desk.</p>
+                    <button type="button" onclick="openDirectChat()" class="inline-flex items-center gap-2 bg-brand-whatsapp hover:bg-brand-whatsappDark text-slate-950 font-bold px-4 py-2.5 rounded-xl text-sm transition cursor-pointer">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                        </svg>
+                        <span>Message Buy Choice</span>
+                    </button>
+                </div>
+            </div>
+            <div class="border-t border-slate-800/80 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+                <p>&copy; <span id="current-year"></span> BuyChoice Auto Parts &amp; Lubricants. All rights reserved.</p>
+                <p>Click any product to place an instant WhatsApp order.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Order List Button (visible when items are added) -->
+    <button id="floating-cart-btn" type="button" onclick="toggleCartDrawer(true)" class="hidden fixed bottom-5 right-5 z-30 flex items-center gap-2.5 bg-teal-400 hover:bg-teal-300 text-slate-950 px-4 py-3.5 rounded-full shadow-2xl border border-teal-200/60 transition transform hover:scale-105 cursor-pointer">
+        <span class="relative flex h-3 w-3">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-slate-950 opacity-60"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-slate-950"></span>
+        </span>
+        <span class="text-sm font-extrabold">View Order List (<span id="floating-cart-count">0</span>)</span>
+    </button>
+
+    <!-- Slide-over Multi-Item Order List Drawer -->
+    <div id="cart-drawer-backdrop" onclick="toggleCartDrawer(false)" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-40 transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-[#111D21] text-white shadow-2xl border-l border-teal-500/25 z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="p-5 bg-[#0B1315] text-white flex items-center justify-between border-b border-slate-800">
+            <div class="flex items-center gap-2.5">
+                <svg class="w-5 h-5 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                </svg>
+                <h2 class="text-lg font-bold">Your WhatsApp Order List</h2>
+            </div>
+            <button type="button" onclick="toggleCartDrawer(false)" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer" aria-label="Close order list">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Drawer Body -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3">
+            <!-- Cart items populated dynamically -->
+        </div>
+
+        <!-- Drawer Footer -->
+        <div class="p-5 border-t border-slate-800 bg-[#0B1315] space-y-3">
+            <div class="flex items-center justify-between text-sm">
+                <span class="text-slate-400 font-medium">Total Items Selected:</span>
+                <span id="drawer-total-items" class="font-bold text-white">0 items</span>
+            </div>
+            <div class="flex items-center justify-between text-base">
+                <span class="text-teal-300 font-bold">Estimated Total:</span>
+                <span id="drawer-total-price" class="font-black text-teal-400">KSh 0</span>
+            </div>
+            <div>
+                <label for="customer-note" class="block text-xs font-semibold text-slate-400 mb-1">Optional Delivery Location / Note:</label>
+                <input
+                    type="text"
+                    id="customer-note"
+                    placeholder="e.g. Deliver to Industrial Area / Pickup..."
+                    class="w-full bg-[#152429] text-white placeholder-slate-500 border border-slate-700 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-teal-400"
+                >
+            </div>
+            <button
+                id="send-cart-whatsapp-btn"
+                type="button"
+                onclick="checkoutCartWhatsApp()"
+                disabled
+                class="w-full flex items-center justify-center gap-2 bg-brand-whatsapp hover:bg-brand-whatsappDark disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-slate-950 font-extrabold py-3.5 px-4 rounded-xl shadow-md transition cursor-pointer"
+            >
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                </svg>
+                <span>Send Combined Order on WhatsApp</span>
+            </button>
+            <button id="clear-cart-btn" type="button" onclick="clearCart()" class="hidden w-full text-center text-xs text-slate-400 hover:text-rose-400 font-medium py-1 cursor-pointer">
+                Clear Order List
+            </button>
+        </div>
+    </aside>
+
+    <!-- No-HTML-Rewrite Catalog & Quick Add Modal -->
+    <div id="catalog-modal-backdrop" onclick="toggleCatalogModal(false)" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-xs z-50 flex items-center justify-center p-4 overflow-y-auto">
+        <div onclick="event.stopPropagation()" class="w-full max-w-2xl bg-[#111D21] text-white rounded-2xl border border-teal-500/30 shadow-2xl overflow-hidden my-auto">
+            <div class="px-6 py-4 bg-[#0B1315] border-b border-slate-800 flex items-center justify-between">
+                <div>
+                    <h2 class="text-lg font-extrabold text-white">Easy Catalog Manager <span class="text-teal-400">(No HTML Rewrite Needed)</span></h2>
+                    <p class="text-xs text-slate-400">Add items, update KSh prices, or load from a JSON file / published Google Sheet.</p>
+                </div>
+                <button type="button" onclick="toggleCatalogModal(false)" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer" aria-label="Close catalog manager">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-6 max-h-[82vh] overflow-y-auto">
+                <!-- Quick Add Single Product Form -->
+                <form onsubmit="handleQuickAddProduct(event)" class="bg-[#152429] rounded-xl p-4 border border-teal-500/20 space-y-3">
+                    <h3 class="text-sm font-bold text-teal-400 uppercase tracking-wider">Quick Add Product</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Product Name</label>
+                            <input id="new-prod-name" type="text" required placeholder="e.g. CVT NS-3 (4L)" class="w-full bg-[#0B1315] border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-teal-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Price (KSh)</label>
+                            <input id="new-prod-price" type="number" min="1" step="1" required placeholder="2000" class="w-full bg-[#0B1315] border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-teal-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Category</label>
+                            <select id="new-prod-category" class="w-full bg-[#0B1315] border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-teal-400">
+                                <option value="4L">Engine Oils (4 Litres)</option>
+                                <option value="1L">Engine Oils (1 Litre)</option>
+                                <option value="NSK">NSK Bearings</option>
+                                <option value="PLUGS">Spark Plugs</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Image Filename / URL</label>
+                            <input id="new-prod-image" type="text" placeholder="./WhatsApp Image 2026-11-30 at 13.08.15 (3).jpeg" class="w-full bg-[#0B1315] border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-teal-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Unit Label</label>
+                            <input id="new-prod-unit" type="text" value="Box / Pc" class="w-full bg-[#0B1315] border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-teal-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Short Subtitle</label>
+                            <input id="new-prod-subtitle" type="text" placeholder="Optional vehicle or spec note" class="w-full bg-[#0B1315] border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-teal-400">
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                        <button type="submit" class="bg-teal-400 hover:bg-teal-300 text-slate-950 font-extrabold text-sm px-4 py-2 rounded-xl transition cursor-pointer">
+                            Add to Storefront Now
+                        </button>
+                        <button type="button" onclick="resetCatalogToDefault()" class="text-xs text-slate-400 hover:text-teal-300 underline cursor-pointer">
+                            Reset Saved Custom Catalog
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Remote JSON or Published Google Sheets CSV Feed -->
+                <div class="bg-[#152429] rounded-xl p-4 border border-teal-500/20 space-y-2.5">
+                    <h3 class="text-sm font-bold text-teal-400 uppercase tracking-wider">Load External Catalog (JSON or Google Sheets CSV URL)</h3>
+                    <p class="text-xs text-slate-400">Host a <code class="text-teal-300">catalog.json</code> file in your GitHub repo or paste a published Google Sheets CSV link so updates appear without editing HTML.</p>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input id="remote-feed-url" type="url" placeholder="./catalog.json or https://docs.google.com/spreadsheets/d/.../pub?output=csv" class="flex-1 bg-[#0B1315] border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-teal-400">
+                        <button type="button" onclick="loadRemoteCatalog()" class="bg-[#0B1315] hover:bg-slate-800 text-teal-300 border border-teal-400/35 font-bold text-sm px-4 py-2 rounded-xl transition cursor-pointer shrink-0">
+                            Sync Feed
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Export JSON / JS Array Box -->
+                <div class="bg-[#152429] rounded-xl p-4 border border-teal-500/20 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-sm font-bold text-teal-400 uppercase tracking-wider">Export Catalog JSON (For Repo or Backup)</h3>
+                        <button type="button" onclick="copyCatalogExport()" class="text-xs bg-teal-400/15 hover:bg-teal-400/25 text-teal-300 border border-teal-400/35 font-bold px-3 py-1 rounded-lg transition cursor-pointer">
+                            Copy JSON
+                        </button>
+                    </div>
+                    <textarea id="catalog-export-textarea" rows="5" readonly class="w-full bg-[#0B1315] text-slate-300 font-mono text-xs border border-slate-800 rounded-lg p-3 focus:outline-none"></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-[#111D21] text-white text-sm font-semibold px-5 py-3 rounded-xl shadow-xl flex items-center gap-2.5 border border-teal-400/40">
+            <svg class="w-5 h-5 text-brand-whatsapp shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+            <span id="toast-message">Added to order list</span>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. DEFAULT WHATSAPP & NO-REWRITE CATALOG CONFIGURATION
+        // =========================================================================
+        const DEFAULT_WHATSAPP_NUMBER = "254754092382";
+        const STORAGE_CATALOG_KEY = "buyChoiceCatalogV1";
+        const STORAGE_FEED_URL_KEY = "buyChoiceCatalogFeedUrlV1";
+        const STORAGE_CART_KEY = "buyChoiceCart";
+
+        // Optional: set a URL here (e.g. "./catalog.json" or published Google Sheets CSV)
+        // to auto-sync products on page load without editing HTML.
+        const AUTO_SYNC_FEED_URL = "";
+
+        const CATEGORY_LABELS = {
+            "4L": "Engine Oils (4 Litres)",
+            "1L": "Engine Oils (1 Litre)",
+            "NSK": "NSK Bearings",
+            "PLUGS": "Spark Plugs"
+        };
+
+        const CATEGORY_BANNERS = {
+            "4L": "./WhatsApp Image 2026-11-30 at 13.08.14 (2).jpeg",
+            "1L": "./WhatsApp Image 2026-11-30 at 13.08.14 (1).jpeg",
+            "NSK": "./nsk-bearings.jpg",
+            "PLUGS": "./iridium spug plug.jpeg"
+        };
+
+        // =========================================================================
+        // 2. CENTRAL INVENTORY DATA ARRAY (PRICES IN KSH, NO STOCK TAGS ON CARDS)
+        // =========================================================================
+        const DEFAULT_PRODUCTS = [
+            // --- ENGINE OILS - 4 LITRES (17 ITEMS @ KSh 2,000) ---
+            { id: "4l-1", name: "TIV RED (4L)", subtitle: "Toyota Type T-IV Transmission Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (2).jpeg", altImages: ["./oil-red.jpg"], colorCode: "red" },
+            { id: "4l-2", name: "GREEN (4L)", subtitle: "Engine / Transmission Oil", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (3).jpeg", altImages: ["./oil-green.jpg"], colorCode: "green" },
+            { id: "4l-3", name: "TC (4L)", subtitle: "Toyota CVT Transmission Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14.jpeg", altImages: ["./oil-blue.jpg"], colorCode: "blue" },
+            { id: "4l-4", name: "NS2 (4L)", subtitle: "Nissan CVT Fluid NS-2", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (3).jpeg", altImages: ["./oil-blue.jpg"], colorCode: "blue" },
+            { id: "4l-5", name: "WS (4L)", subtitle: "Toyota World Standard ATF", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (2).jpeg", altImages: ["./oil-gold.jpg"], colorCode: "gold" },
+            { id: "4l-6", name: "HMMF (4L)", subtitle: "Honda Multi Matic Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15.jpeg", altImages: ["./oil-gold.jpg"], colorCode: "gold" },
+            { id: "4l-7", name: "GREEN 2 (4L)", subtitle: "Special Green Formulation", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (2).jpeg", altImages: ["./oil-green.jpg"], colorCode: "green" },
+            { id: "4l-8", name: "SUBARU ATF (4L)", subtitle: "Subaru Automatic Transmission Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (2).jpeg", altImages: ["./oil-red.jpg"], colorCode: "red" },
+            { id: "4l-9", name: "SUBARU CVT (4L)", subtitle: "Subaru Lineartronic CVT Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (2).jpeg", altImages: ["./oil-blue.jpg"], colorCode: "blue" },
+            { id: "4l-10", name: "HCF-2 (4L)", subtitle: "Honda CVT HCF-2 Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15.jpeg", altImages: ["./oil-gold.jpg"], colorCode: "gold" },
+            { id: "4l-11", name: "J1 (4L)", subtitle: "Nissan Matic Fluid J", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (3).jpeg", altImages: ["./oil-red.jpg"], colorCode: "red" },
+            { id: "4l-12", name: "DW 1 (4L)", subtitle: "Honda ATF DW-1", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15.jpeg", altImages: ["./oil-red.jpg"], colorCode: "red" },
+            { id: "4l-13", name: "FE (4L)", subtitle: "Fuel Economy Engine Oil", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (3).jpeg", altImages: ["./oil-green.jpg"], colorCode: "green" },
+            { id: "4l-14", name: "SP3 (4L)", subtitle: "Mitsubishi / Hyundai SP-III ATF", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (1).jpeg", altImages: ["./oil-red.jpg"], colorCode: "red" },
+            { id: "4l-15", name: "MATIC J (4L)", subtitle: "Nissan Matic J Transmission Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (3).jpeg", altImages: ["./oil-red.jpg"], colorCode: "red" },
+            { id: "4l-16", name: "LEXUS (4L)", subtitle: "Lexus Genuine Transmission / Engine Oil", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (2).jpeg", altImages: ["./oil-gold.jpg"], colorCode: "gold" },
+            { id: "4l-17", name: "MAZDA MV (4L)", subtitle: "Mazda ATF M-V Fluid", category: "4L", price: 2000, unitType: "Box / Can", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (2).jpeg", altImages: ["./oil-red.jpg"], colorCode: "red" },
+
+            // --- ENGINE OILS - 1 LITRE (4 ITEMS @ KSh 2,000) ---
+            { id: "1l-1", name: "TIV (1L)", subtitle: "Toyota Type T-IV 1 Litre", category: "1L", price: 2000, unitType: "Can / Pc", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (1).jpeg", altImages: ["./oil-red.jpg"], colorCode: "red" },
+            { id: "1l-2", name: "TC (1L)", subtitle: "Toyota CVT Fluid 1 Litre", category: "1L", price: 2000, unitType: "Can / Pc", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14.jpeg", altImages: ["./oil-blue.jpg"], colorCode: "blue" },
+            { id: "1l-3", name: "LEXUS (1L)", subtitle: "Lexus Genuine Oil 1 Litre", category: "1L", price: 2000, unitType: "Can / Pc", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.14 (1).jpeg", altImages: ["./oil-gold.jpg"], colorCode: "gold" },
+            { id: "1l-4", name: "NS3 (1L)", subtitle: "Nissan CVT Fluid NS-3 1 Litre", category: "1L", price: 2000, unitType: "Can / Pc", imageUrl: "./WhatsApp Image 2026-11-30 at 13.08.15 (3).jpeg", altImages: ["./oil-blue.jpg"], colorCode: "blue" },
+
+            // --- NSK WHEEL BEARINGS (6 ITEMS @ KSh 700) ---
+            { id: "nsk-1", name: "38BWD22 (Probox)", subtitle: "NSK Wheel Bearing - Toyota Probox", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", altImages: ["./bearings-banner.jpg", "./nsk-bearings.jpeg"], colorCode: "silver" },
+            { id: "nsk-2", name: "40BWD12 (NZE)", subtitle: "NSK Wheel Bearing - Toyota NZE", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", altImages: ["./bearings-banner.jpg", "./nsk-bearings.jpeg"], colorCode: "silver" },
+            { id: "nsk-3", name: "38BWD01 (AE80 / Nyoka)", subtitle: "NSK Wheel Bearing - Toyota AE80 / Nyoka", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", altImages: ["./bearings-banner.jpg", "./nsk-bearings.jpeg"], colorCode: "silver" },
+            { id: "nsk-4", name: "40BWD17 (Vitz with Magnet)", subtitle: "NSK ABS Wheel Bearing - Toyota Vitz", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", altImages: ["./bearings-banner.jpg", "./nsk-bearings.jpeg"], colorCode: "silver" },
+            { id: "nsk-5", name: "43BWD06 (Noah / Voxy)", subtitle: "NSK Wheel Bearing - Toyota Noah / Voxy", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", altImages: ["./bearings-banner.jpg", "./nsk-bearings.jpeg"], colorCode: "silver" },
+            { id: "nsk-6", name: "38BWD12 (AE 100)", subtitle: "NSK Wheel Bearing - Toyota AE 100", category: "NSK", price: 700, unitType: "Pc", imageUrl: "./nsk-bearings.jpg", altImages: ["./bearings-banner.jpg", "./nsk-bearings.jpeg"], colorCode: "silver" },
+
+            // --- SPARK PLUGS (IRIDIUM @ KSh 2,000, NORMAL @ KSh 1,300) ---
+            { id: "plug-1", name: "K16R-U11 (01164)", subtitle: "Normal Spark Plug - Part #01164", category: "PLUGS", price: 1300, unitType: "Pkt / Set", imageUrl: "./normal spug plug.jpeg", altImages: ["./spark-plugs.jpg"], colorCode: "blue" },
+            { id: "plug-2", name: "K16TR11 (01192)", subtitle: "Normal Twin-Tip Spark Plug - Part #01192", category: "PLUGS", price: 1300, unitType: "Pkt / Set", imageUrl: "./normal spug plug.jpeg", altImages: ["./spark-plugs.jpg"], colorCode: "blue" },
+            { id: "plug-3", name: "SC20HR11 / SK20R11 (Iridium)", subtitle: "Iridium Spark Plug - Genuine Part", category: "PLUGS", price: 2000, unitType: "Pkt / Set", imageUrl: "./iridium spug plug.jpeg", altImages: ["./spark-plugs.jpg"], colorCode: "gold" }
+        ];
+
+        function normalizeProduct(raw, index = 0) {
+            const cat = ["4L", "1L", "NSK", "PLUGS"].includes(raw.category) ? raw.category : "4L";
+            const defaultPrice = cat === "NSK" ? 700 : (cat === "PLUGS" ? 1300 : 2000);
+            const parsedPrice = Number(raw.price);
+            return {
+                id: String(raw.id || `item-${index + 1}-${Date.now()}`),
+                name: String(raw.name || "Auto Part").trim(),
+                subtitle: String(raw.subtitle || "").trim(),
+                category: cat,
+                categoryLabel: raw.categoryLabel || CATEGORY_LABELS[cat],
+                price: Number.isFinite(parsedPrice) && parsedPrice > 0 ? Math.round(parsedPrice) : defaultPrice,
+                unitType: String(raw.unitType || (cat === "NSK" ? "Pc" : "Box / Pc")).trim(),
+                imageUrl: String(raw.imageUrl || CATEGORY_BANNERS[cat]).trim(),
+                altImages: Array.isArray(raw.altImages) ? raw.altImages : [],
+                colorCode: raw.colorCode || (cat === "NSK" ? "silver" : "gold")
+            };
+        }
+
+        function loadSavedCatalog() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(STORAGE_CATALOG_KEY) || "null");
+                if (Array.isArray(raw) && raw.length > 0) {
+                    return raw.map((item, idx) => normalizeProduct(item, idx));
+                }
+            } catch (err) {
+                // Fallback to default catalog
+            }
+            return DEFAULT_PRODUCTS.map((item, idx) => normalizeProduct(item, idx));
+        }
+
+        function formatKsh(amount) {
+            return `KSh ${Number(amount || 0).toLocaleString("en-KE")}`;
+        }
+
+        // =========================================================================
+        // 3. STATE MANAGEMENT
+        // =========================================================================
+        let PRODUCTS = loadSavedCatalog();
+        let currentCategory = "all";
+        let searchQuery = "";
+        let quantities = {};
+        let cart = [];
+
+        try {
+            cart = JSON.parse(localStorage.getItem(STORAGE_CART_KEY) || "[]");
+            if (!Array.isArray(cart)) cart = [];
+        } catch (err) {
+            cart = [];
+        }
+
+        function syncQuantitiesMap() {
+            PRODUCTS.forEach(p => {
+                if (!quantities[p.id] || quantities[p.id] < 1) {
+                    quantities[p.id] = 1;
+                }
+            });
+        }
+        syncQuantitiesMap();
+
+        function saveCatalog(productsList) {
+            PRODUCTS = productsList.map((p, idx) => normalizeProduct(p, idx));
+            syncQuantitiesMap();
+            try {
+                localStorage.setItem(STORAGE_CATALOG_KEY, JSON.stringify(PRODUCTS));
+            } catch (err) {
+                // Ignore storage quota errors
+            }
+            refreshCatalogExportBox();
+            renderProducts();
+            updateCartUI();
+        }
+
+        function getAlternateImageSources(src) {
+            if (!src) return [];
+            const candidates = [];
+            if (src.endsWith('.jpg')) {
+                candidates.push(src.slice(0, -4) + '.jpeg');
+            } else if (src.endsWith('.jpeg')) {
+                candidates.push(src.slice(0, -5) + '.jpg');
+            }
+            return candidates;
+        }
+
+        function handleImageFallback(imgEl) {
+            if (!imgEl) return;
+            let queue = [];
+            try {
+                queue = JSON.parse(imgEl.dataset.fallbackQueue || 'null');
+            } catch (err) {
+                queue = null;
+            }
+            if (!Array.isArray(queue)) {
+                const extra = (imgEl.dataset.altSrcs || '')
+                    .split(',')
+                    .map(s => s.trim())
+                    .filter(Boolean);
+                const extAlt = getAlternateImageSources(imgEl.getAttribute('src') || '');
+                queue = [...extra, ...extAlt].filter((v, idx, arr) => arr.indexOf(v) === idx && v !== imgEl.src);
+            }
+
+            if (queue.length > 0) {
+                const nextSrc = queue.shift();
+                imgEl.dataset.fallbackQueue = JSON.stringify(queue);
+                imgEl.src = nextSrc;
+                return;
+            }
+
+            imgEl.style.display = 'none';
+            if (imgEl.nextElementSibling) {
+                imgEl.nextElementSibling.style.display = 'flex';
+            }
+        }
+
+        // =========================================================================
+        // 4. COLOR-CODED INLINE SVG FALLBACK GRAPHICS
+        // =========================================================================
+        function getCategoryIllustration(category, colorCode = "") {
+            if (category === "4L" || category === "1L") {
+                const is1L = category === "1L";
+                const palettes = {
+                    red:   { stroke: "#DC2626", fill: "#FEF2F2", badgeBg: "bg-red-100",     badgeText: "text-red-800",     label: is1L ? "Red Oil • 1L"    : "Red Oil • 4L" },
+                    green: { stroke: "#16A34A", fill: "#F0FDF4", badgeBg: "bg-emerald-100", badgeText: "text-emerald-800", label: is1L ? "Green Oil • 1L"  : "Green Oil • 4L" },
+                    blue:  { stroke: "#2563EB", fill: "#EFF6FF", badgeBg: "bg-blue-100",    badgeText: "text-blue-800",    label: is1L ? "Blue Fluid • 1L" : "Blue Fluid • 4L" },
+                    gold:  { stroke: "#D97706", fill: "#FFFBEB", badgeBg: "bg-amber-100",   badgeText: "text-amber-800",   label: is1L ? "Gold Fluid • 1L" : "Gold Fluid • 4L" }
+                };
+                const pal = palettes[colorCode] || { stroke: "#D97706", fill: "#FFFBEB", badgeBg: "bg-amber-100", badgeText: "text-amber-900", label: is1L ? "1 Litre Can" : "4 Litre Can" };
+
+                return `
+                <div class="flex flex-col items-center justify-center" style="color:${pal.stroke}">
+                    <svg class="w-16 h-16 drop-shadow-xs" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                        <rect x="15" y="16" width="34" height="40" rx="5" fill="${pal.fill}" stroke="currentColor" stroke-width="3"/>
+                        <path d="M24 16V11C24 9.9 24.9 9 26 9H34C35.1 9 36 9.9 36 11V16" stroke="currentColor" stroke-width="3"/>
+                        <path d="M39 22H44V34H39" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M32 28C32 28 26.5 35 26.5 39C26.5 42.0376 28.9624 44.5 32 44.5C35.0376 44.5 37.5 42.0376 37.5 39C37.5 35 32 28 32 28Z" fill="currentColor"/>
+                    </svg>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider ${pal.badgeText} mt-1.5 ${pal.badgeBg} px-2.5 py-0.5 rounded-full">${pal.label}</span>
+                </div>`;
+            }
+
+            if (category === "NSK") {
+                return `
+                <div class="flex flex-col items-center justify-center text-slate-800">
+                    <svg class="w-16 h-16 drop-shadow-xs" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                        <circle cx="32" cy="32" r="22" fill="#F1F5F9" stroke="currentColor" stroke-width="3.5"/>
+                        <circle cx="32" cy="32" r="11" fill="#FFFFFF" stroke="currentColor" stroke-width="3.5"/>
+                        <circle cx="32" cy="15.5" r="2.5" fill="#D97706"/>
+                        <circle cx="32" cy="48.5" r="2.5" fill="#D97706"/>
+                        <circle cx="15.5" cy="32" r="2.5" fill="#D97706"/>
+                        <circle cx="48.5" cy="32" r="2.5" fill="#D97706"/>
+                        <circle cx="20.3" cy="20.3" r="2.5" fill="#D97706"/>
+                        <circle cx="43.7" cy="43.7" r="2.5" fill="#D97706"/>
+                        <circle cx="43.7" cy="20.3" r="2.5" fill="#D97706"/>
+                        <circle cx="20.3" cy="43.7" r="2.5" fill="#D97706"/>
+                    </svg>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-800 mt-1.5 bg-slate-200 px-2.5 py-0.5 rounded-full">NSK Bearing</span>
+                </div>`;
+            }
+
+            return `
+            <div class="flex flex-col items-center justify-center text-amber-800">
+                <svg class="w-16 h-16 drop-shadow-xs" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <rect x="28" y="8" width="8" height="8" rx="2" fill="#FEF3C7" stroke="currentColor" stroke-width="2.5"/>
+                    <rect x="25" y="16" width="14" height="16" rx="2" fill="#FFFFFF" stroke="currentColor" stroke-width="2.5"/>
+                    <line x1="25" y1="21" x2="39" y2="21" stroke="currentColor" stroke-width="2"/>
+                    <line x1="25" y1="26" x2="39" y2="26" stroke="currentColor" stroke-width="2"/>
+                    <rect x="23" y="32" width="18" height="7" rx="1.5" fill="#D97706"/>
+                    <rect x="27" y="39" width="10" height="11" fill="#FEF3C7" stroke="currentColor" stroke-width="2.5"/>
+                    <path d="M32 50V55H36V52" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-900 mt-1.5 bg-amber-100 px-2.5 py-0.5 rounded-full">Spark Plug</span>
+            </div>`;
+        }
+
+        // =========================================================================
+        // 5. CATALOG RENDERING & FILTERING (NO STOCK BADGES ON CARDS)
+        // =========================================================================
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const emptyState = document.getElementById('empty-state');
+            const resultsCount = document.getElementById('results-count');
+            const clearBtn = document.getElementById('clear-filters-btn');
+            const allCountEl = document.getElementById('all-count');
+
+            if (allCountEl) {
+                allCountEl.textContent = PRODUCTS.length;
+            }
+
+            const filtered = PRODUCTS.filter(product => {
+                const matchesCat = currentCategory === "all" || product.category === currentCategory;
+                const q = searchQuery.trim().toLowerCase();
+                const matchesSearch = !q ||
+                    product.name.toLowerCase().includes(q) ||
+                    product.categoryLabel.toLowerCase().includes(q) ||
+                    String(product.price).includes(q) ||
+                    (product.subtitle && product.subtitle.toLowerCase().includes(q));
+                return matchesCat && matchesSearch;
+            });
+
+            resultsCount.textContent = `Showing ${filtered.length} item${filtered.length === 1 ? '' : 's'}`;
+            clearBtn.classList.toggle('hidden', !searchQuery.trim() && currentCategory === "all");
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(product => {
+                const qty = quantities[product.id] || 1;
+                const activeImage = product.imageUrl || CATEGORY_BANNERS[product.category];
+                const extraAlts = Array.isArray(product.altImages) ? product.altImages : [];
+                const extAlts = getAlternateImageSources(activeImage);
+                const altSources = [...extraAlts, ...extAlts].filter((v, idx, arr) => arr.indexOf(v) === idx && v !== activeImage).join(',');
+
+                return `
+                <article class="bg-[#111D21] rounded-2xl border border-slate-700/70 hover:border-teal-400/55 shadow-sm hover:shadow-xl transition-all duration-200 flex flex-col overflow-hidden group">
+                    <div class="relative h-48 studio-photo-stage border-b border-teal-500/20 flex items-center justify-center overflow-hidden">
+                        <img
+                            src="${activeImage}"
+                            data-alt-srcs="${altSources}"
+                            alt="${product.name}"
+                            onerror="handleImageFallback(this)"
+                            class="w-full h-full object-contain p-2 drop-shadow-[0_10px_14px_rgba(11,19,21,0.28)] group-hover:scale-105 transition-transform duration-300"
+                        >
+                        <div class="hidden w-full h-full items-center justify-center p-4">${getCategoryIllustration(product.category, product.colorCode)}</div>
+                        <span class="absolute top-3 left-3 bg-[#0B1315]/90 backdrop-blur-xs text-teal-300 text-[11px] font-bold px-2.5 py-1 rounded-lg border border-teal-400/35">
+                            ${product.categoryLabel}
+                        </span>
+                    </div>
+
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2">
+                                <h3 class="text-lg font-extrabold text-white leading-snug group-hover:text-teal-300 transition-colors">
+                                    ${product.name}
+                                </h3>
+                            </div>
+                            ${product.subtitle ? `<p class="text-xs text-slate-400 mt-1">${product.subtitle}</p>` : ''}
+
+                            <div class="mt-3">
+                                <span class="text-xl font-black text-teal-400 tracking-tight">${formatKsh(product.price)}</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-slate-800 space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold text-slate-400">Order Qty (${product.unitType}):</span>
+                                <div class="flex items-center border border-slate-700 rounded-lg bg-[#0B1315] overflow-hidden">
+                                    <button type="button" onclick="updateProductQty('${product.id}', -1)" class="w-8 h-8 flex items-center justify-center text-slate-300 hover:bg-slate-800 font-bold transition cursor-pointer" aria-label="Decrease quantity">&minus;</button>
+                                    <span id="qty-display-${product.id}" class="w-9 text-center text-sm font-bold text-white">${qty}</span>
+                                    <button type="button" onclick="updateProductQty('${product.id}', 1)" class="w-8 h-8 flex items-center justify-center text-slate-300 hover:bg-slate-800 font-bold transition cursor-pointer" aria-label="Increase quantity">+</button>
+                                </div>
+                            </div>
+
+                            <button type="button" onclick="orderSingleWhatsApp('${product.id}')" class="w-full flex items-center justify-center gap-2 bg-brand-whatsapp hover:bg-brand-whatsappDark text-slate-950 font-extrabold text-sm py-2.5 px-4 rounded-xl shadow-xs transition transform active:scale-98 cursor-pointer">
+                                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                                </svg>
+                                <span>Buy via WhatsApp</span>
+                            </button>
+
+                            <button type="button" onclick="addToCart('${product.id}')" class="w-full flex items-center justify-center gap-1.5 bg-[#16272C] hover:bg-[#1E343B] text-slate-200 font-semibold text-xs py-2 px-3 rounded-xl border border-slate-700/70 transition cursor-pointer">
+                                <svg class="w-3.5 h-3.5 text-teal-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                                </svg>
+                                <span>Add to Multi-Item List</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        function setCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = "cat-btn active px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition cursor-pointer bg-teal-400 text-slate-950 shadow-sm";
+                } else {
+                    btn.className = "cat-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-[#111D21] text-slate-200 hover:bg-[#192A30] border border-teal-500/20";
+                }
+            });
+            renderProducts();
+        }
+
+        function syncSearch(val) {
+            searchQuery = val;
+            const headerInput = document.getElementById('header-search');
+            const heroInput = document.getElementById('hero-search');
+            if (headerInput && headerInput.value !== val) headerInput.value = val;
+            if (heroInput && heroInput.value !== val) heroInput.value = val;
+            renderProducts();
+        }
+
+        function resetFilters() {
+            syncSearch("");
+            setCategory("all");
+        }
+
+        function scrollToCatalog() {
+            document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function updateProductQty(productId, delta) {
+            const current = quantities[productId] || 1;
+            const next = Math.max(1, current + delta);
+            quantities[productId] = next;
+            const display = document.getElementById(`qty-display-${product.id}`);
+            if (display) display.textContent = next;
+        }
+
+        // =========================================================================
+        // 6. WHATSAPP DIRECT ORDERING
+        // =========================================================================
+        function buildWhatsAppUrl(message) {
+            const cleanPhone = DEFAULT_WHATSAPP_NUMBER.replace(/\D/g, '');
+            return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+        }
+
+        function orderSingleWhatsApp(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+            const qty = quantities[productId] || 1;
+            const lineTotal = product.price * qty;
+
+            const message =
+`Hello *Buy Choice*, I would like to place an order:
+
+*Item:* ${product.name}
+*Category:* ${product.categoryLabel}
+*Unit Price:* ${formatKsh(product.price)}
+*Quantity Needed:* ${qty} (${product.unitType})
+*Subtotal:* ${formatKsh(lineTotal)}
+
+Please confirm availability.`;
+
+            window.open(buildWhatsAppUrl(message), '_blank', 'noopener,noreferrer');
+        }
+
+        function openDirectChat() {
+            const message = "Hello *Buy Choice*, I would like to inquire about your auto parts and engine oils.";
+            window.open(buildWhatsAppUrl(message), '_blank', 'noopener,noreferrer');
+        }
+
+        // =========================================================================
+        // 7. MULTI-ITEM ORDER LIST (CART)
+        // =========================================================================
+        function saveCart() {
+            try {
+                localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cart));
+            } catch (err) {
+                // Ignore storage quota errors in restricted browsers
+            }
+            updateCartUI();
+        }
+
+        function addToCart(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+            const qtyToAdd = quantities[productId] || 1;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += qtyToAdd;
+            } else {
+                cart.push({ id: productId, qty: qtyToAdd });
+            }
+
+            saveCart();
+            showToast(`Added ${qtyToAdd}x ${product.name} to Order List`);
+        }
+
+        function updateCartItemQty(productId, delta) {
+            const index = cart.findIndex(item => item.id === productId);
+            if (index === -1) return;
+
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            saveCart();
+        }
+
+        function removeCartItem(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            saveCart();
+        }
+
+        function clearCart() {
+            cart = [];
+            saveCart();
+        }
+
+        function updateCartUI() {
+            const totalUnits = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => {
+                const product = PRODUCTS.find(p => p.id === item.id);
+                return sum + (product ? product.price * item.qty : 0);
+            }, 0);
+
+            document.getElementById('cart-badge').textContent = totalUnits;
+            document.getElementById('floating-cart-count').textContent = totalUnits;
+            document.getElementById('drawer-total-items').textContent = `${totalUnits} unit${totalUnits === 1 ? '' : 's'} (${cart.length} product${cart.length === 1 ? '' : 's'})`;
+            document.getElementById('drawer-total-price').textContent = formatKsh(totalPrice);
+
+            const floatingBtn = document.getElementById('floating-cart-btn');
+            floatingBtn.classList.toggle('hidden', totalUnits === 0);
+
+            const sendBtn = document.getElementById('send-cart-whatsapp-btn');
+            const clearBtn = document.getElementById('clear-cart-btn');
+            sendBtn.disabled = cart.length === 0;
+            clearBtn.classList.toggle('hidden', cart.length === 0);
+
+            const container = document.getElementById('cart-items-container');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                <div class="text-center py-12 px-4">
+                    <div class="w-14 h-14 bg-[#1A202C] text-amber-400 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                    </div>
+                    <h4 class="font-bold text-white text-base mb-1">Your order list is empty</h4>
+                    <p class="text-xs text-slate-400">Click "Add to Multi-Item List" on multiple oils, bearings, or plugs to send one combined WhatsApp order.</p>
+                </div>`;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => {
+                const product = PRODUCTS.find(p => p.id === item.id);
+                if (!product) return '';
+                const lineSubtotal = product.price * item.qty;
+                return `
+                <div class="bg-[#181E29] border border-slate-800 rounded-xl p-3.5 flex items-center justify-between gap-3">
+                    <div class="min-w-0 flex-1">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400 block">${product.categoryLabel}</span>
+                        <h4 class="font-bold text-white text-sm truncate">${product.name}</h4>
+                        <span class="text-xs font-semibold text-amber-300">${formatKsh(lineSubtotal)} <span class="text-slate-400 font-normal">(${formatKsh(product.price)} each)</span></span>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <div class="flex items-center border border-slate-700 rounded-lg bg-[#0E1219] overflow-hidden">
+                            <button type="button" onclick="updateCartItemQty('${product.id}', -1)" class="w-7 h-7 flex items-center justify-center text-slate-300 hover:bg-slate-800 font-bold cursor-pointer">&minus;</button>
+                            <span class="w-7 text-center text-xs font-bold text-white">${item.qty}</span>
+                            <button type="button" onclick="updateCartItemQty('${product.id}', 1)" class="w-7 h-7 flex items-center justify-center text-slate-300 hover:bg-slate-800 font-bold cursor-pointer">+</button>
+                        </div>
+                        <button type="button" onclick="removeCartItem('${product.id}')" class="p-1.5 text-slate-400 hover:text-rose-400 transition cursor-pointer" title="Remove item" aria-label="Remove item">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function toggleCartDrawer(open) {
+            const backdrop = document.getElementById('cart-drawer-backdrop');
+            const drawer = document.getElementById('cart-drawer');
+            if (open) {
+                backdrop.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    drawer.classList.remove('translate-x-full');
+                });
+            } else {
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => {
+                    backdrop.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        function checkoutCartWhatsApp() {
+            if (cart.length === 0) return;
+
+            let grandTotal = 0;
+            const lines = cart.map((item, idx) => {
+                const product = PRODUCTS.find(p => p.id === item.id);
+                const subtotal = product.price * item.qty;
+                grandTotal += subtotal;
+                return `${idx + 1}. *${product.name}* (${product.categoryLabel}) — Qty: *${item.qty}* × ${formatKsh(product.price)} = *${formatKsh(subtotal)}*`;
+            });
+
+            const note = document.getElementById('customer-note').value.trim();
+            let message = `Hello *Buy Choice*, I would like to order the following items:\n\n${lines.join('\n')}\n\n*Estimated Total:* ${formatKsh(grandTotal)}`;
+            if (note) {
+                message += `\n*Note / Location:* ${note}`;
+            }
+            message += `\n\nPlease confirm availability.`;
+
+            window.open(buildWhatsAppUrl(message), '_blank', 'noopener,noreferrer');
+        }
+
+        // =========================================================================
+        // 8. NO-HTML-REWRITE CATALOG MANAGER (QUICK ADD, JSON, GOOGLE SHEETS CSV)
+        // =========================================================================
+        function toggleCatalogModal(open) {
+            const modal = document.getElementById('catalog-modal-backdrop');
+            if (open) {
+                refreshCatalogExportBox();
+                const savedUrl = localStorage.getItem(STORAGE_FEED_URL_KEY) || AUTO_SYNC_FEED_URL;
+                const feedInput = document.getElementById('remote-feed-url');
+                if (feedInput && savedUrl && !feedInput.value) {
+                    feedInput.value = savedUrl;
+                }
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        function refreshCatalogExportBox() {
+            const box = document.getElementById('catalog-export-textarea');
+            if (box) {
+                box.value = JSON.stringify(PRODUCTS, null, 2);
+            }
+        }
+
+        function handleQuickAddProduct(event) {
+            event.preventDefault();
+            const name = document.getElementById('new-prod-name').value.trim();
+            const price = Number(document.getElementById('new-prod-price').value);
+            const category = document.getElementById('new-prod-category').value;
+            const imageInput = document.getElementById('new-prod-image').value.trim();
+            const unitType = document.getElementById('new-prod-unit').value.trim() || "Pc";
+            const subtitle = document.getElementById('new-prod-subtitle').value.trim();
+
+            if (!name || !Number.isFinite(price) || price <= 0) {
+                showToast("Enter a valid product name and KSh price");
+                return;
+            }
+
+            const newItem = normalizeProduct({
+                id: `custom-${Date.now()}`,
+                name,
+                subtitle,
+                category,
+                price,
+                unitType,
+                imageUrl: imageInput || CATEGORY_BANNERS[category]
+            });
+
+            saveCatalog([newItem, ...PRODUCTS]);
+            event.target.reset();
+            document.getElementById('new-prod-unit').value = "Box / Pc";
+            showToast(`Added ${newItem.name} (${formatKsh(newItem.price)})`);
+        }
+
+        function resetCatalogToDefault() {
+            try {
+                localStorage.removeItem(STORAGE_CATALOG_KEY);
+                localStorage.removeItem(STORAGE_FEED_URL_KEY);
+            } catch (err) {
+                // Ignore storage errors
+            }
+            saveCatalog(DEFAULT_PRODUCTS);
+            showToast("Catalog reset to default items");
+        }
+
+        function parseCsvRows(csvText) {
+            const lines = csvText.split(/\r?\n/).filter(line => line.trim().length > 0);
+            if (lines.length < 2) return [];
+            const headers = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g, '').toLowerCase());
+            return lines.slice(1).map((line, idx) => {
+                const cells = line.split(',').map(c => c.trim().replace(/^"|"$/g, ''));
+                const row = {};
+                headers.forEach((h, i) => {
+                    row[h] = cells[i] || "";
+                });
+                return normalizeProduct({
+                    id: row.id || `sheet-${idx + 1}`,
+                    name: row.name,
+                    subtitle: row.subtitle,
+                    category: row.category || "4L",
+                    price: row.price,
+                    unitType: row.unittype || row.unit || "Pc",
+                    imageUrl: row.imageurl || row.image
+                }, idx);
+            }).filter(item => item.name);
+        }
+
+        async function loadRemoteCatalog(urlOverride = "") {
+            const input = document.getElementById('remote-feed-url');
+            const targetUrl = (urlOverride || (input ? input.value.trim() : "")).trim();
+            if (!targetUrl) {
+                showToast("Enter a JSON or CSV feed URL first");
+                return;
+            }
+
+            try {
+                const response = await fetch(targetUrl, { cache: "no-store" });
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const text = await response.text();
+                let parsedItems = [];
+
+                if (text.trim().startsWith("[") || text.trim().startsWith("{")) {
+                    const json = JSON.parse(text);
+                    const arr = Array.isArray(json) ? json : (Array.isArray(json.products) ? json.products : []);
+                    parsedItems = arr.map((item, idx) => normalizeProduct(item, idx));
+                } else {
+                    parsedItems = parseCsvRows(text);
+                }
+
+                if (parsedItems.length === 0) {
+                    showToast("No valid products found in feed");
+                    return;
+                }
+
+                try {
+                    localStorage.setItem(STORAGE_FEED_URL_KEY, targetUrl);
+                } catch (err) {
+                    // Ignore storage errors
+                }
+                saveCatalog(parsedItems);
+                showToast(`Synced ${parsedItems.length} products from feed`);
+            } catch (err) {
+                showToast("Could not load external feed URL");
+            }
+        }
+
+        function copyCatalogExport() {
+            const box = document.getElementById('catalog-export-textarea');
+            if (!box) return;
+            box.select();
+            try {
+                document.execCommand('copy');
+                showToast("Catalog JSON copied to clipboard");
+            } catch (err) {
+                showToast("Select and copy the JSON text manually");
+            }
+        }
+
+        // =========================================================================
+        // 9. TOAST & INITIALIZATION
+        // =========================================================================
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2800);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            refreshCatalogExportBox();
+            renderProducts();
+            updateCartUI();
+
+            const savedFeedUrl = localStorage.getItem(STORAGE_FEED_URL_KEY) || AUTO_SYNC_FEED_URL;
+            if (savedFeedUrl) {
+                loadRemoteCatalog(savedFeedUrl);
+            }
+        });
+    </script>
+</body>
+</html>
